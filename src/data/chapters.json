@@ -1,0 +1,42 @@
+[
+  {
+    "id": "chapter-1",
+    "number": "01",
+    "title": "THE BEGINNING",
+    "subtitle": "Year 1 • Genesis & First Impressions",
+    "description": "Unfamiliar faces stepping into a new world, hesitant introductions turning into daily habits, and the quiet spark that started it all.",
+    "quote": "Every brotherhood begins as a room full of strangers.",
+    "featuredPhotoId": "mem-002",
+    "order": 1
+  },
+  {
+    "id": "chapter-2",
+    "number": "02",
+    "title": "THE CHAOS",
+    "subtitle": "Year 2 • Unscripted Days & Shared Madness",
+    "description": "Banter echoing down lecture halls, canteen debates running until dawn, shared exams, inside jokes, and the unfiltered joy of finding our rhythm.",
+    "quote": "In the middle of the noise, we found our people.",
+    "featuredPhotoId": "mem-010",
+    "order": 2
+  },
+  {
+    "id": "chapter-3",
+    "number": "03",
+    "title": "THE ADVENTURES",
+    "subtitle": "Year 3 • Open Roads & Mountain Summits",
+    "description": "Escapes beyond campus gates, winding hill roads, spontaneous journeys into the mist, and standing shoulder to shoulder against the open horizon.",
+    "quote": "The destinations were forgotten, but the road was ours forever.",
+    "featuredPhotoId": "mem-039",
+    "order": 3
+  },
+  {
+    "id": "chapter-4",
+    "number": "04",
+    "title": "THE PEOPLE WE BECAME",
+    "subtitle": "Year 4 • Milestones & Everlasting Bonds",
+    "description": "Looking back across four transformative years—no longer just classmates, but brothers forged through time, memory, and one unbroken story.",
+    "quote": "We did not just finish college; we built something that will outlive it.",
+    "featuredPhotoId": "mem-098",
+    "order": 4
+  }
+]

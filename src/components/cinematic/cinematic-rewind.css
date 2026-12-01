@@ -1,0 +1,286 @@
+/* Cinematic Photo Memory Experience Stylesheet */
+
+.cinematic-rewind-root {
+  background-color: #000000;
+  color: #F4F1EA;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  user-select: none;
+  font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+}
+
+/* 3D Perspective Stage Container */
+.cinematic-stage-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1200px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Fullscreen Deep Vignette Overlay */
+.cinematic-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 20%,
+    rgba(8, 9, 11, 0.45) 55%,
+    rgba(0, 0, 0, 0.88) 85%,
+    #000000 100%
+  );
+  z-index: 25;
+}
+
+/* Subtle Warm Ambient Center Spotlight */
+.cinematic-ambient-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70vw;
+  height: 70vh;
+  max-width: 900px;
+  max-height: 900px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(197, 189, 174, 0.045) 0%,
+    rgba(212, 175, 55, 0.015) 35%,
+    transparent 70%
+  );
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Film Burn / Light Leak Overlay */
+.cinematic-film-burn {
+  position: absolute;
+  inset: -15%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  z-index: 40;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--burn-x, 70%) var(--burn-y, 30%),
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 200, 80, 0.85) 18%,
+    rgba(255, 120, 20, 0.7) 35%,
+    rgba(220, 40, 20, 0.45) 55%,
+    rgba(120, 10, 30, 0.15) 75%,
+    transparent 100%
+  );
+  filter: blur(24px);
+  transform: scale(1.1);
+  will-change: opacity, transform;
+}
+
+/* Secondary Golden Glare Burn */
+.cinematic-film-burn-secondary {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  mix-blend-mode: color-dodge;
+  z-index: 41;
+  opacity: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 180, 50, 0.5) 0%,
+    rgba(255, 80, 20, 0.3) 30%,
+    transparent 60%
+  );
+  filter: blur(35px);
+  will-change: opacity;
+}
+
+/* Hero Photograph Frame */
+.cinematic-hero-wrapper {
+  position: relative;
+  z-index: 30;
+  max-width: 90vw;
+  max-height: 78vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: box-shadow 0.4s ease;
+  will-change: transform, opacity, filter;
+}
+
+.cinematic-hero-frame {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #08090B;
+  box-shadow:
+    0 25px 70px -15px rgba(0, 0, 0, 0.95),
+    0 10px 30px -5px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 0 45px rgba(197, 189, 174, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.cinematic-hero-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cinematic-hero-wrapper:hover .cinematic-hero-frame img {
+  transform: scale(1.02);
+}
+
+/* Surrounding Floating Photo Card */
+.cinematic-floating-card {
+  position: absolute;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #08090B;
+  transition: filter 0.4s ease, opacity 0.4s ease, border-color 0.4s ease;
+  will-change: transform, opacity, filter;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 15px 35px -10px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.cinematic-floating-card:hover {
+  border-color: rgba(197, 189, 174, 0.4);
+  opacity: 0.9 !important;
+  filter: blur(0px) !important;
+  z-index: 35 !important;
+}
+
+.cinematic-floating-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Subtle Polaroid/Card Bottom Edge Metadata (hidden unless hovered or focused) */
+.cinematic-card-meta {
+  position: absolute;
+  bottom: 0;
+  inset-x: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+  padding: 6px 8px;
+  font-family: var(--font-sans, system-ui);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: #C5BDAE;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.cinematic-floating-card:hover .cinematic-card-meta,
+.cinematic-hero-wrapper:hover .cinematic-card-meta {
+  opacity: 1;
+}
+
+/* Emotional Quote Display */
+.cinematic-quote-container {
+  position: absolute;
+  bottom: 3.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 32;
+  text-align: center;
+  width: 90%;
+  max-width: 680px;
+  pointer-events: none;
+}
+
+.cinematic-quote-text {
+  font-family: var(--font-editorial, 'Cormorant Garamond', 'Cinzel', Georgia, serif);
+  font-style: italic;
+  font-weight: 300;
+  color: #C5BDAE;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
+}
+
+.cinematic-quote-sub {
+  font-family: var(--font-sans, system-ui);
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  color: rgba(147, 150, 155, 0.7);
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+/* Minimalist HUD / Controls Overlay */
+.cinematic-hud-top {
+  position: absolute;
+  top: 1.5rem;
+  inset-x: 0;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 35;
+  pointer-events: auto;
+}
+
+.cinematic-hud-bottom {
+  position: absolute;
+  bottom: 1.25rem;
+  inset-x: 0;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 35;
+  pointer-events: auto;
+}
+
+/* Scrub / Progress Bar */
+.cinematic-progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: rgba(197, 189, 174, 0.25);
+  width: 100%;
+  z-index: 38;
+}
+
+.cinematic-progress-fill {
+  height: 100%;
+  background: #C5BDAE;
+  box-shadow: 0 0 10px rgba(197, 189, 174, 0.8);
+  transition: width 0.1s linear;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .cinematic-quote-container {
+    bottom: 4.5rem;
+  }
+  .cinematic-quote-text {
+    font-size: 1.05rem;
+  }
+  .cinematic-hud-top {
+    padding: 0 1rem;
+    top: 1rem;
+  }
+  .cinematic-hud-bottom {
+    padding: 0 1rem;
+    bottom: 1rem;
+  }
+}
+
