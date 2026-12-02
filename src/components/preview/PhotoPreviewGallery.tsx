@@ -12,11 +12,13 @@ import { Container } from '@/components/common/Container'
 import { 
   filterPhotos, 
   sortPhotos, 
+  distributeIntoMasonryColumns,
   loadLocalOverrides, 
   saveLocalOverrides, 
   downloadManifestJson, 
   type PhotoSortOption 
 } from '@/utils/photoUtils'
+import { useMasonryColumnCount } from '@/hooks/useMasonryColumnCount'
 import { 
   Search, 
   X, 
@@ -81,6 +83,8 @@ export const PhotoPreviewGallery: React.FC<PhotoPreviewGalleryProps> = ({
   // Lightbox Modal active photo ID
   const [activePhotoId, setActivePhotoId] = useState<string | null>(null)
 
+  const columnCount = useMasonryColumnCount(columnDensity === 'compact' ? 4 : 3)
+
   // Dynamically extract distinct available formats
   const availableFormats = useMemo(() => {
     const set = new Set<string>()
@@ -88,6 +92,15 @@ export const PhotoPreviewGallery: React.FC<PhotoPreviewGalleryProps> = ({
       if (p.fileFormat) set.add(p.fileFormat.toUpperCase())
     })
     return Array.from(set).sort()
+  }, [photos])
+
+  // Dynamically extract distinct available categories
+  const availableCategories = useMemo(() => {
+    const set = new Set<string>(PHOTO_CATEGORIES)
+    photos.forEach((p) => {
+      if (p.category) set.add(p.category)
+    })
+    return Array.from(set)
   }, [photos])
 
   // Processed (Filtered and Sorted) Photos
@@ -102,6 +115,14 @@ export const PhotoPreviewGallery: React.FC<PhotoPreviewGalleryProps> = ({
     })
     return sortPhotos(filtered, sortBy)
   }, [photos, formatFilter, categoryFilter, orientationFilter, searchTerm, sortBy])
+
+  const masonryColumns = useMemo(() => {
+    return distributeIntoMasonryColumns(
+      processedPhotos,
+      columnCount,
+      (p) => p.aspectRatio || (p.width && p.height ? p.width / p.height : 1.3333)
+    )
+  }, [processedPhotos, columnCount])
 
   // Active Photo index for Lightbox navigation
   const activePhotoIndex = useMemo(() => {
@@ -135,9 +156,9 @@ export const PhotoPreviewGallery: React.FC<PhotoPreviewGalleryProps> = ({
   }
 
   return (
-    <div className="min-h-screen bg-[#08090B] text-[#F4F1EA] pb-32 selection:bg-[#C5BDAE]/30 selection:text-white">
+    <div className="min-h-screen bg-[#000000] text-[#F4F1EA] pb-32 selection:bg-[#C5BDAE]/30 selection:text-white">
       {/* Editorial Header Section */}
-      <section className="relative pt-12 sm:pt-16 pb-8 sm:pb-12 border-b border-white/[0.08] bg-gradient-to-b from-[#101216] via-[#08090B] to-[#08090B]">
+      <section className="relative pt-12 sm:pt-16 pb-8 sm:pb-12 border-b border-white/[0.08] bg-gradient-to-b from-[#0C0D10] via-[#040405] to-[#000000]">
         <Container>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
@@ -251,7 +272,7 @@ export const PhotoPreviewGallery: React.FC<PhotoPreviewGalleryProps> = ({
                   aria-label="Filter by category"
                 >
                   <option value="all" className="bg-[#101216] text-[#F4F1EA]">All Categories</option>
-                  {PHOTO_CATEGORIES.map((cat) => (
+                  {availableCategories.map((cat) => (
                     <option key={cat} value={cat} className="bg-[#101216] text-[#F4F1EA]">
                       {cat}
                     </option>
@@ -282,7 +303,7 @@ export const PhotoPreviewGallery: React.FC<PhotoPreviewGalleryProps> = ({
               </div>
 
               {/* Column Density Toggle */}
-              <div className="hidden md:flex items-center p-0.5 rounded-lg border border-white/10 bg-[#101216]">
+              <div className="hidden lg:flex items-center p-0.5 rounded-lg border border-white/10 bg-[#101216]">
                 <button
                   type="button"
                   onClick={() => setColumnDensity('normal')}
@@ -291,7 +312,7 @@ export const PhotoPreviewGallery: React.FC<PhotoPreviewGalleryProps> = ({
                       ? 'bg-white/10 text-[#F4F1EA]'
                       : 'text-[#92969B] hover:text-[#F4F1EA]'
                   }`}
-                  title="Comfortable 4-column view"
+                  title="3-column masonry view"
                 >
                   <LayoutGrid className="w-3.5 h-3.5" />
                 </button>
@@ -303,7 +324,7 @@ export const PhotoPreviewGallery: React.FC<PhotoPreviewGalleryProps> = ({
                       ? 'bg-white/10 text-[#F4F1EA]'
                       : 'text-[#92969B] hover:text-[#F4F1EA]'
                   }`}
-                  title="Compact 5-column view"
+                  title="4-column masonry view"
                 >
                   <Grid3X3 className="w-3.5 h-3.5" />
                 </button>
@@ -366,21 +387,29 @@ export const PhotoPreviewGallery: React.FC<PhotoPreviewGalleryProps> = ({
               </button>
             </div>
           ) : (
-            /* Multi-column Masonry Layout — Naturally Accommodates Any Aspect Ratio Without Facial Cropping */
+            /* Balanced 3-Column / 4-Column Dribbble Masonry Gallery */
             <div
-              className={`gap-4 sm:gap-5 ${
-                columnDensity === 'compact'
-                  ? 'columns-1 sm:columns-2 md:columns-3 lg:columns-4 xl:columns-5'
-                  : 'columns-1 sm:columns-2 md:columns-3 lg:columns-4'
+              className={`grid gap-4 lg:gap-5 items-start ${
+                columnCount === 4
+                  ? 'grid-cols-4'
+                  : columnCount === 3
+                    ? 'grid-cols-3'
+                    : columnCount === 2
+                      ? 'grid-cols-2'
+                      : 'grid-cols-1'
               }`}
             >
-              {processedPhotos.map((photo, idx) => (
-                <PhotoCard
-                  key={photo.id}
-                  photo={photo}
-                  index={idx}
-                  onOpenModal={(p) => setActivePhotoId(p.id)}
-                />
+              {masonryColumns.map((colItems, colIdx) => (
+                <div key={colIdx} className="flex flex-col gap-4 lg:gap-5 min-w-0">
+                  {colItems.map(({ item: photo, index: idx }) => (
+                    <PhotoCard
+                      key={photo.id}
+                      photo={photo}
+                      index={idx}
+                      onOpenModal={(p) => setActivePhotoId(p.id)}
+                    />
+                  ))}
+                </div>
               ))}
             </div>
           )}

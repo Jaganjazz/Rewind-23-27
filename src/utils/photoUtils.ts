@@ -343,3 +343,36 @@ export function downloadManifestJson(photos: MemoryPhoto[]): void {
   downloadAnchor.click()
   downloadAnchor.remove()
 }
+
+export interface MasonryColumnItem<T> {
+  item: T
+  index: number
+}
+
+/**
+ * Distributes items across N columns by placing each next item into the shortest column
+ * based on estimated normalized height (1 / aspectRatio).
+ */
+export function distributeIntoMasonryColumns<T>(
+  items: T[],
+  columnCount: number,
+  getAspectRatio: (item: T) => number
+): Array<Array<MasonryColumnItem<T>>> {
+  const safeCount = Math.max(1, columnCount)
+  const columns: Array<Array<MasonryColumnItem<T>>> = Array.from({ length: safeCount }, () => [])
+  const heights = new Array<number>(safeCount).fill(0)
+
+  items.forEach((item, index) => {
+    let shortestIdx = 0
+    for (let c = 1; c < safeCount; c++) {
+      if (heights[c] < heights[shortestIdx]) {
+        shortestIdx = c
+      }
+    }
+    const ratio = Math.max(0.4, Math.min(2.5, getAspectRatio(item) || 1.3333))
+    columns[shortestIdx].push({ item, index })
+    heights[shortestIdx] += 1 / ratio
+  })
+
+  return columns
+}
