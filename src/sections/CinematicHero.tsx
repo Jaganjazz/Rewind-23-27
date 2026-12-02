@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { gsap } from '@/animations/gsap'
-import { useAudio } from '@/context/AudioContext'
-import { ArrowDown, Volume2, VolumeX, Sparkles } from 'lucide-react'
+import { ArrowDown, Sparkles } from 'lucide-react'
 
 interface CinematicHeroProps {
   onExploreClick?: () => void
@@ -18,7 +17,6 @@ export const CinematicHero: React.FC<CinematicHeroProps> = ({ onExploreClick }) 
   const bottomBarRef = useRef<HTMLDivElement>(null)
   const scrollIndicatorRef = useRef<HTMLDivElement>(null)
 
-  const { isPlaying, togglePlay } = useAudio()
   const [imageLoaded, setImageLoaded] = useState(false)
 
   // Primary actual group photo: Hilltop mountain view (6560x3696, Xiaomi 14 Civi)
@@ -199,27 +197,6 @@ export const CinematicHero: React.FC<CinematicHeroProps> = ({ onExploreClick }) 
           <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.28em] text-[#C5BDAE] uppercase font-semibold">
             PROLOGUE • THE OPENING SEQUENCE
           </span>
-        </div>
-
-        <div className="flex items-center gap-4">
-          <button
-            type="button"
-            onClick={togglePlay}
-            className="group flex items-center gap-2 px-3 py-1.5 rounded border border-white/[0.12] bg-[#08090B]/60 backdrop-blur-md text-[#93969B] hover:text-[#F4F1EA] hover:border-white/25 transition-all text-[10px] font-mono tracking-widest uppercase cursor-pointer"
-            title="Audio soundtrack toggle"
-          >
-            {isPlaying ? (
-              <>
-                <Volume2 className="w-3.5 h-3.5 text-[#C5BDAE] animate-pulse" />
-                <span className="hidden sm:inline text-[#C5BDAE]">SOUNDTRACK : PLAYING</span>
-              </>
-            ) : (
-              <>
-                <VolumeX className="w-3.5 h-3.5 text-[#93969B] group-hover:text-[#F4F1EA]" />
-                <span className="hidden sm:inline">SOUNDTRACK : MUTED</span>
-              </>
-            )}
-          </button>
         </div>
       </div>
 

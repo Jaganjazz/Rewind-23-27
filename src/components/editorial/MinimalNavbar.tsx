@@ -1,6 +1,5 @@
 import React from 'react'
 import { cn } from '@/utils/cn'
-import { AudioPlayerWidget } from '@/components/audio/AudioPlayerWidget'
 
 interface MinimalNavbarProps {
   currentChapter?: string
@@ -48,11 +47,8 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
           </span>
         </div>
 
-        {/* Right: Audio Toggle & Minimal View Navigation */}
+        {/* Right: Minimal View Navigation */}
         <div className="flex items-center gap-3 sm:gap-4 text-xs font-sans tracking-[0.22em] uppercase">
-          {/* Global Soundtrack Player Widget */}
-          <AudioPlayerWidget compact />
-
           {onViewChange && (
             <div className="flex items-center p-0.5 rounded border border-white/[0.12] bg-[#111317]">
               <button

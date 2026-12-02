@@ -2,15 +2,9 @@ import React, { createContext, useContext, useEffect, useRef, useState } from 'r
 
 interface AudioContextType {
   isPlaying: boolean
-  isMuted: boolean
-  volume: number
   currentTime: number
   duration: number
   progress: number
-  togglePlay: () => void
-  toggleMute: () => void
-  setVolume: (vol: number) => void
-  seek: (seconds: number) => void
 }
 
 const AudioContext = createContext<AudioContextType | null>(null)
@@ -20,14 +14,15 @@ export const AUDIO_TRACK_SRC = '/audio/nanban-audio.mp3'
 export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const [isPlaying, setIsPlaying] = useState(false)
-  const [isMuted, setIsMuted] = useState(false)
-  const [volume, setVolumeState] = useState(0.75)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
 
   useEffect(() => {
     const audio = new Audio(AUDIO_TRACK_SRC)
     audio.loop = true
+    audio.preload = 'auto'
+    audio.autoplay = true
+    audio.muted = false
     audio.volume = 0.75
     audioRef.current = audio
 
@@ -39,62 +34,64 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setCurrentTime(audio.currentTime || 0)
     }
 
+    const onPlay = () => {
+      setIsPlaying(true)
+    }
+
     const onEnded = () => {
-      setIsPlaying(false)
+      audio.currentTime = 0
+      audio.play().catch(() => {})
+    }
+
+    const removeUnlockListeners = () => {
+      window.removeEventListener('pointerdown', tryPlay, true)
+      window.removeEventListener('click', tryPlay, true)
+      window.removeEventListener('touchstart', tryPlay, true)
+      window.removeEventListener('keydown', tryPlay, true)
+    }
+
+    const tryPlay = () => {
+      if (!audio.paused) {
+        setIsPlaying(true)
+        removeUnlockListeners()
+        return
+      }
+      audio
+        .play()
+        .then(() => {
+          setIsPlaying(true)
+          removeUnlockListeners()
+        })
+        .catch(() => {
+          // Waiting for browser user activation gesture if autoplay is restricted
+        })
     }
 
     audio.addEventListener('loadedmetadata', onLoadedMetadata)
     audio.addEventListener('timeupdate', onTimeUpdate)
+    audio.addEventListener('play', onPlay)
+    audio.addEventListener('canplaythrough', tryPlay)
     audio.addEventListener('ended', onEnded)
 
+    window.addEventListener('pointerdown', tryPlay, { capture: true, passive: true })
+    window.addEventListener('click', tryPlay, { capture: true, passive: true })
+    window.addEventListener('touchstart', tryPlay, { capture: true, passive: true })
+    window.addEventListener('keydown', tryPlay, { capture: true, passive: true })
+
+    // Attempt immediate playback as soon as the site loads
+    tryPlay()
+
     return () => {
+      removeUnlockListeners()
       audio.removeEventListener('loadedmetadata', onLoadedMetadata)
       audio.removeEventListener('timeupdate', onTimeUpdate)
+      audio.removeEventListener('play', onPlay)
+      audio.removeEventListener('canplaythrough', tryPlay)
       audio.removeEventListener('ended', onEnded)
       audio.pause()
       audioRef.current = null
     }
   }, [])
-
-  const togglePlay = () => {
-    if (!audioRef.current) return
-    if (isPlaying) {
-      audioRef.current.pause()
-      setIsPlaying(false)
-    } else {
-      audioRef.current.play().then(() => {
-        setIsPlaying(true)
-      }).catch((e) => {
-        console.warn('Audio play request blocked or postponed:', e)
-      })
-    }
-  }
-
-  const toggleMute = () => {
-    if (!audioRef.current) return
-    const nextMuted = !isMuted
-    audioRef.current.muted = nextMuted
-    setIsMuted(nextMuted)
-  }
-
-  const setVolume = (val: number) => {
-    if (!audioRef.current) return
-    const clamped = Math.max(0, Math.min(1, val))
-    audioRef.current.volume = clamped
-    setVolumeState(clamped)
-    if (clamped === 0) {
-      setIsMuted(true)
-    } else if (isMuted) {
-      setIsMuted(false)
-      audioRef.current.muted = false
-    }
-  }
-
-  const seek = (timeInSeconds: number) => {
-    if (!audioRef.current) return
-    audioRef.current.currentTime = timeInSeconds
-    setCurrentTime(timeInSeconds)
-  }
 
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0
 
@@ -102,15 +99,9 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     <AudioContext.Provider
       value={{
         isPlaying,
-        isMuted,
-        volume,
         currentTime,
         duration,
         progress,
-        togglePlay,
-        toggleMute,
-        setVolume,
-        seek,
       }}
     >
       {children}
