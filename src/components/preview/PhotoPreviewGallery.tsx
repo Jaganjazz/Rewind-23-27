@@ -9,6 +9,7 @@ import {
 import { PhotoCard } from './PhotoCard'
 import { PhotoModal } from './PhotoModal'
 import { Container } from '@/components/common/Container'
+import { CreatorCredit } from '@/components/editorial/CreatorCredit'
 import { 
   filterPhotos, 
   sortPhotos, 
@@ -415,6 +416,13 @@ export const PhotoPreviewGallery: React.FC<PhotoPreviewGalleryProps> = ({
           )}
         </Container>
       </main>
+
+      {/* Credits Footer */}
+      <footer className="mt-20 pt-10 pb-24 sm:pb-10 border-t border-white/[0.08]">
+        <Container>
+          <CreatorCredit />
+        </Container>
+      </footer>
 
       {/* Fullscreen Cinematic Lightbox Modal */}
       {activePhoto && (

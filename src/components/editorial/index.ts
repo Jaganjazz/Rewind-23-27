@@ -1,5 +1,6 @@
 export * from './GrainOverlay'
 export * from './MinimalNavbar'
+export * from './CreatorCredit'
 export * from './Typography'
 export * from './CinematicFrame'
 export * from './EditorialGrid'

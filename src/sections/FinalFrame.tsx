@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { gsap } from '@/animations/gsap'
 import { prefersReducedMotion } from '@/animations/motion'
 import { EditorialContainer } from '@/components/editorial/EditorialGrid'
+import { CreatorCredit } from '@/components/editorial/CreatorCredit'
 import { AudioPlayerWidget } from '@/components/audio/AudioPlayerWidget'
 import { RotateCcw, Heart, Sparkles, Film } from 'lucide-react'
 
@@ -78,21 +79,6 @@ export const FinalFrame: React.FC<FinalFrameProps> = ({ onReplayClick }) => {
           })
         }
       }
-
-      // 3. Footer fade
-      if (footerRef.current) {
-        gsap.from(footerRef.current, {
-          opacity: 0,
-          y: 20,
-          duration: 1.0,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: footerRef.current,
-            start: 'top 90%',
-            toggleActions: 'play none none none',
-          },
-        })
-      }
     }, sectionRef)
 
     return () => ctx.revert()
@@ -113,7 +99,7 @@ export const FinalFrame: React.FC<FinalFrameProps> = ({ onReplayClick }) => {
     <section
       ref={sectionRef}
       id="final-frame"
-      className="relative py-28 sm:py-36 lg:py-44 bg-[#08090B] text-[#F4F1EA] overflow-hidden select-none"
+      className="relative pt-24 pb-32 sm:py-36 lg:py-44 bg-[#08090B] text-[#F4F1EA] overflow-x-clip select-none"
     >
       <EditorialContainer>
         {/* Section Pill Marker */}
@@ -209,12 +195,18 @@ export const FinalFrame: React.FC<FinalFrameProps> = ({ onReplayClick }) => {
           </div>
 
           {/* Gratitude & Credits */}
-          <div className="pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#93969B]/70">
-            <span className="flex items-center gap-1.5">
-              <Heart className="w-3.5 h-3.5 text-rose-400" />
-              DEDICATED TO EVERY FRIENDSHIP OF 2023 — 2027
-            </span>
-            <span>102 FRAMES • ONE UNBROKEN BOND</span>
+          <div className="pt-8 border-t border-white/[0.08] space-y-6">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#93969B]/70">
+              <span className="flex items-center gap-1.5">
+                <Heart className="w-3.5 h-3.5 text-rose-400" />
+                DEDICATED TO EVERY FRIENDSHIP OF 2023 — 2027
+              </span>
+              <span>153 FRAMES • ONE UNBROKEN BOND</span>
+            </div>
+
+            <div className="pt-6 border-t border-white/[0.06]">
+              <CreatorCredit />
+            </div>
           </div>
         </div>
       </EditorialContainer>
