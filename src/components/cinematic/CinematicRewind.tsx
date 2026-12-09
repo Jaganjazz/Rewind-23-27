@@ -52,7 +52,7 @@ export const CinematicRewind: React.FC<CinematicRewindProps> = ({
   } = useCinematicRewind({
     photos,
     autoPlay: true,
-    stageDuration: 5.4,
+    stageDuration: 2.8,
     containerRef: sectionRef,
   })
 
@@ -124,30 +124,30 @@ export const CinematicRewind: React.FC<CinematicRewindProps> = ({
       // Soft dip on the quote during the transition
       if (quoteRef.current) {
         gsap.to(quoteRef.current, {
-          opacity: 0.6,
-          duration: 0.4,
-          y: 4,
+          opacity: 0.65,
+          duration: 0.2,
+          y: 3,
           ease: 'power2.out',
           onComplete: () => {
             gsap.to(quoteRef.current, {
               opacity: 1,
               y: 0,
-              duration: 1.2,
+              duration: 0.55,
               ease: 'power2.out',
             })
           },
         })
       }
 
-      // Animate current hero into sharp focus
+      // Animate current hero into sharp focus briskly
       tl.fromTo(
         heroEl,
         {
           x: startX,
           y: startY,
           scale: startScale,
-          opacity: 0.15,
-          filter: 'blur(12px)',
+          opacity: 0.2,
+          filter: 'blur(10px)',
           rotation: startRotation,
         },
         {
@@ -157,8 +157,8 @@ export const CinematicRewind: React.FC<CinematicRewindProps> = ({
           opacity: 1,
           filter: 'blur(0px)',
           rotation: (currentStageIndex % 2 === 0 ? -1.5 : 1.5),
-          duration: 1.5,
-          ease: 'power2.out',
+          duration: 0.75,
+          ease: 'power3.out',
         }
       )
     }, sectionRef)
@@ -172,12 +172,12 @@ export const CinematicRewind: React.FC<CinematicRewindProps> = ({
       if (quoteRef.current) {
         gsap.fromTo(
           quoteRef.current,
-          { opacity: 0, y: 15 },
+          { opacity: 0, y: 12 },
           {
             opacity: 1,
             y: 0,
-            duration: 2.4,
-            delay: 0.8,
+            duration: 0.9,
+            delay: 0.2,
             ease: 'power2.out',
           }
         )

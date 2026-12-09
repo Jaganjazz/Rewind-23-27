@@ -38,17 +38,17 @@ export const CinematicHero: React.FC<CinematicHeroProps> = ({
       gsap.set(quoteRef.current, { y: 20, opacity: 0 })
       gsap.set(bottomBarRef.current, { opacity: 0 })
 
-      // Master documentary entrance timeline
+      // Master documentary entrance timeline (snappy cinematic reveal)
       const tl = gsap.timeline({
         defaults: { ease: 'power3.out' },
-        delay: 0.2,
+        delay: 0.05,
       })
 
-      // Image fade and slow cinematic zoom
+      // Image fade and crisp cinematic zoom
       tl.to(bgImageRef.current, {
         opacity: 0.58,
         scale: 1.04,
-        duration: 2.4,
+        duration: 1.1,
         ease: 'power2.out',
       })
       // Lift the darkest overlay veil
@@ -56,9 +56,9 @@ export const CinematicHero: React.FC<CinematicHeroProps> = ({
         overlayRef.current,
         {
           opacity: 0.45,
-          duration: 1.8,
+          duration: 0.9,
         },
-        '-=2.0'
+        '-=0.95'
       )
       // Staggered typography entrance
       .to(
@@ -66,51 +66,51 @@ export const CinematicHero: React.FC<CinematicHeroProps> = ({
         {
           y: 0,
           opacity: 1,
-          duration: 1.0,
+          duration: 0.55,
         },
-        '-=1.4'
+        '-=0.75'
       )
       .to(
         titleRef.current,
         {
           y: 0,
           opacity: 1,
-          duration: 1.4,
+          duration: 0.75,
           ease: 'power4.out',
         },
-        '-=1.0'
+        '-=0.55'
       )
       .to(
         subtitleRef.current,
         {
           y: 0,
           opacity: 1,
-          duration: 1.1,
+          duration: 0.6,
         },
-        '-=0.9'
+        '-=0.5'
       )
       .to(
         quoteRef.current,
         {
           y: 0,
           opacity: 1,
-          duration: 1.2,
+          duration: 0.65,
         },
-        '-=0.7'
+        '-=0.45'
       )
       .to(
         bottomBarRef.current,
         {
           opacity: 1,
-          duration: 1.0,
+          duration: 0.5,
         },
-        '-=0.5'
+        '-=0.35'
       )
 
       // Continuous subtle ambient drift on the photograph
       gsap.to(bgImageRef.current, {
         scale: 1.0,
-        duration: 24,
+        duration: 10,
         repeat: -1,
         yoyo: true,
         ease: 'sine.inOut',

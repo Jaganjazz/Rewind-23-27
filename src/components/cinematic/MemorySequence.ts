@@ -45,7 +45,7 @@ export const DESKTOP_SLOTS: CinematicSlotConfig[] = [
     blurPx: 5,
     opacity: 0.52,
     tier: 'midground',
-    drift: { deltaX: 18, deltaY: -14, deltaRot: 2.5, duration: 12 },
+    drift: { deltaX: 28, deltaY: -22, deltaRot: 3.0, duration: 4.8 },
   },
   {
     id: 'left-top',
@@ -56,7 +56,7 @@ export const DESKTOP_SLOTS: CinematicSlotConfig[] = [
     blurPx: 8,
     opacity: 0.38,
     tier: 'background',
-    drift: { deltaX: -14, deltaY: 16, deltaRot: -2.0, duration: 15 },
+    drift: { deltaX: -22, deltaY: 24, deltaRot: -2.5, duration: 5.8 },
   },
   {
     id: 'left-bottom',
@@ -67,7 +67,7 @@ export const DESKTOP_SLOTS: CinematicSlotConfig[] = [
     blurPx: 6,
     opacity: 0.44,
     tier: 'midground',
-    drift: { deltaX: 16, deltaY: 12, deltaRot: 3.0, duration: 14 },
+    drift: { deltaX: 24, deltaY: 18, deltaRot: 3.2, duration: 5.2 },
   },
   {
     id: 'right-mid',
@@ -78,7 +78,7 @@ export const DESKTOP_SLOTS: CinematicSlotConfig[] = [
     blurPx: 5,
     opacity: 0.55,
     tier: 'midground',
-    drift: { deltaX: -20, deltaY: 15, deltaRot: -2.5, duration: 13 },
+    drift: { deltaX: -30, deltaY: 22, deltaRot: -3.0, duration: 5.0 },
   },
   {
     id: 'right-top',
@@ -89,7 +89,7 @@ export const DESKTOP_SLOTS: CinematicSlotConfig[] = [
     blurPx: 8,
     opacity: 0.36,
     tier: 'background',
-    drift: { deltaX: 15, deltaY: -18, deltaRot: 2.2, duration: 16 },
+    drift: { deltaX: 24, deltaY: -26, deltaRot: 2.6, duration: 6.2 },
   },
   {
     id: 'right-bottom',
@@ -100,7 +100,7 @@ export const DESKTOP_SLOTS: CinematicSlotConfig[] = [
     blurPx: 6,
     opacity: 0.42,
     tier: 'midground',
-    drift: { deltaX: -16, deltaY: -14, deltaRot: -2.8, duration: 14 },
+    drift: { deltaX: -24, deltaY: -20, deltaRot: -3.0, duration: 5.5 },
   },
   {
     id: 'top-behind',
@@ -111,7 +111,7 @@ export const DESKTOP_SLOTS: CinematicSlotConfig[] = [
     blurPx: 10,
     opacity: 0.28,
     tier: 'deep',
-    drift: { deltaX: 12, deltaY: 14, deltaRot: 1.8, duration: 18 },
+    drift: { deltaX: 18, deltaY: 20, deltaRot: 2.2, duration: 7.0 },
   },
   {
     id: 'bottom-behind',
@@ -122,7 +122,7 @@ export const DESKTOP_SLOTS: CinematicSlotConfig[] = [
     blurPx: 9,
     opacity: 0.30,
     tier: 'deep',
-    drift: { deltaX: -14, deltaY: -12, deltaRot: -1.8, duration: 17 },
+    drift: { deltaX: -20, deltaY: -18, deltaRot: -2.2, duration: 6.6 },
   },
 ]
 
@@ -137,7 +137,7 @@ export const TABLET_SLOTS: CinematicSlotConfig[] = [
     blurPx: 6,
     opacity: 0.46,
     tier: 'midground',
-    drift: { deltaX: 14, deltaY: -10, deltaRot: 2.0, duration: 13 },
+    drift: { deltaX: 22, deltaY: -16, deltaRot: 2.5, duration: 5.0 },
   },
   {
     id: 't-right',
@@ -148,7 +148,7 @@ export const TABLET_SLOTS: CinematicSlotConfig[] = [
     blurPx: 6,
     opacity: 0.48,
     tier: 'midground',
-    drift: { deltaX: -14, deltaY: 10, deltaRot: -2.0, duration: 14 },
+    drift: { deltaX: -22, deltaY: 16, deltaRot: -2.5, duration: 5.4 },
   },
   {
     id: 't-top-left',
@@ -159,7 +159,7 @@ export const TABLET_SLOTS: CinematicSlotConfig[] = [
     blurPx: 8,
     opacity: 0.34,
     tier: 'background',
-    drift: { deltaX: -10, deltaY: 12, deltaRot: -1.5, duration: 15 },
+    drift: { deltaX: -16, deltaY: 18, deltaRot: -2.0, duration: 6.0 },
   },
   {
     id: 't-top-right',
@@ -170,7 +170,7 @@ export const TABLET_SLOTS: CinematicSlotConfig[] = [
     blurPx: 8,
     opacity: 0.34,
     tier: 'background',
-    drift: { deltaX: 10, deltaY: -12, deltaRot: 1.5, duration: 16 },
+    drift: { deltaX: 16, deltaY: -18, deltaRot: 2.0, duration: 6.4 },
   },
   {
     id: 't-bottom',
@@ -181,7 +181,7 @@ export const TABLET_SLOTS: CinematicSlotConfig[] = [
     blurPx: 9,
     opacity: 0.30,
     tier: 'deep',
-    drift: { deltaX: -10, deltaY: -8, deltaRot: -1.2, duration: 17 },
+    drift: { deltaX: -16, deltaY: -14, deltaRot: -1.6, duration: 6.8 },
   },
 ]
 
@@ -196,7 +196,7 @@ export const MOBILE_SLOTS: CinematicSlotConfig[] = [
     blurPx: 5,
     opacity: 0.38,
     tier: 'midground',
-    drift: { deltaX: 8, deltaY: 6, deltaRot: 1.5, duration: 12 },
+    drift: { deltaX: 14, deltaY: 10, deltaRot: 2.0, duration: 4.8 },
   },
   {
     id: 'm-top-right',
@@ -207,7 +207,7 @@ export const MOBILE_SLOTS: CinematicSlotConfig[] = [
     blurPx: 5,
     opacity: 0.38,
     tier: 'midground',
-    drift: { deltaX: -8, deltaY: 6, deltaRot: -1.5, duration: 13 },
+    drift: { deltaX: -14, deltaY: 10, deltaRot: -2.0, duration: 5.2 },
   },
   {
     id: 'm-bottom',
@@ -218,7 +218,7 @@ export const MOBILE_SLOTS: CinematicSlotConfig[] = [
     blurPx: 7,
     opacity: 0.32,
     tier: 'background',
-    drift: { deltaX: 6, deltaY: -6, deltaRot: 1.0, duration: 14 },
+    drift: { deltaX: 10, deltaY: -10, deltaRot: 1.5, duration: 5.6 },
   },
 ]
 
@@ -232,7 +232,7 @@ export function buildAdaptiveMemorySequence(
     stageDuration?: number
   } = {}
 ): CinematicMemoryStage[] {
-  const { viewport = 'desktop', stageDuration = 5.2 } = options
+  const { viewport = 'desktop', stageDuration = 2.8 } = options
 
   // Filter out 0-byte or corrupted files
   const validPhotos = allPhotos.filter((p) => !p.isEmpty && (p.width ?? 0) > 0)
