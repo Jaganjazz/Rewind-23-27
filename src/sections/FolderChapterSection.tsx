@@ -180,31 +180,20 @@ export const FolderChapterSection: React.FC<FolderChapterSectionProps> = ({
       data-chapter-number={chapter.number}
       data-chapter-title={chapter.title}
     >
-      {/* 1. Chapter Intro Header */}
-      <header ref={headerRef} className="pt-16 sm:pt-20 pb-8 sm:pb-10 border-b border-white/[0.08]">
+      {/* 1. Subtle Chapter Title */}
+      <header ref={headerRef} className="pt-14 sm:pt-20 pb-5 sm:pb-7">
         <EditorialContainer>
-          <div className="space-y-4 max-w-5xl">
-            <div className="reveal-fade flex items-center gap-3">
-              <span className="font-mono text-xs tracking-[0.22em] text-[#C5BDAE] uppercase font-bold px-3 py-1 rounded-md border border-[#C5BDAE]/35 bg-[#111317]">
-                CHAPTER {chapter.number}
-              </span>
-              <span className="text-xs font-mono text-[#93969B]">
-                {chapter.photoCount} Photos
-              </span>
-            </div>
-
-            {/* Oversized Masked Chapter Title */}
-            <div className="overflow-hidden">
-              <h2 className="mask-inner font-editorial text-4xl sm:text-6xl md:text-7xl font-light text-[#F4F1EA] leading-[0.95] tracking-[-0.03em]">
-                {chapter.title}
-              </h2>
-            </div>
+          <div className="overflow-hidden">
+            <h2 className="mask-inner font-editorial text-3xl sm:text-5xl md:text-6xl font-light text-[#F4F1EA]/95 leading-[1.05] tracking-[-0.025em]">
+              {chapter.title}
+            </h2>
           </div>
+          <div className="reveal-fade w-14 h-[1px] bg-[#C5BDAE]/45 mt-3" />
         </EditorialContainer>
       </header>
 
-      {/* 2. Featured Landmark Photograph + 3-Column Dribbble Masonry Grid */}
-      <section className="py-12 sm:py-20 bg-[#000000]">
+      {/* 2. Featured Landmark Photograph + 3-Column Masonry Grid */}
+      <section className="pb-12 sm:pb-20 pt-2 bg-[#000000]">
         <EditorialContainer>
           {featuredFolderPhoto && (
             <div ref={featuredFrameRef} className="mb-5 lg:mb-6">
@@ -235,13 +224,6 @@ export const FolderChapterSection: React.FC<FolderChapterSectionProps> = ({
                   loading="lazy"
                   className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.015]"
                 />
-
-                {/* Top-Left Frosted Glass Badge */}
-                <div className="absolute top-3.5 left-3.5 z-10 pointer-events-none">
-                  <span className="inline-flex items-center px-3 py-1 rounded-md bg-white/20 backdrop-blur-md border border-white/25 text-[10px] font-medium tracking-[0.08em] uppercase text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.45)] shadow-sm">
-                    IMAGE - 1
-                  </span>
-                </div>
 
                 {/* Hover Expand Icon */}
                 <div className="absolute bottom-3.5 right-3.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">

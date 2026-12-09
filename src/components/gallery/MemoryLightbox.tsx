@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react'
 import type { MemoryPhoto } from '@/data/types'
-import { X, ChevronLeft, ChevronRight, Download, Tag } from 'lucide-react'
+import { X, ChevronLeft, ChevronRight, Download } from 'lucide-react'
 
 interface MemoryLightboxProps {
   photo: MemoryPhoto | null
@@ -168,24 +168,11 @@ export const MemoryLightbox: React.FC<MemoryLightboxProps> = ({
           src={encodeURI(photo.src)}
           alt={photo.filename}
           onLoad={() => setIsFullResLoaded(true)}
-          className={`max-w-[90vw] max-h-[80vh] w-auto h-auto object-contain transition-opacity duration-500 rounded-sm shadow-2xl ${
+          className={`max-w-[90vw] max-h-[82vh] w-auto h-auto object-contain transition-opacity duration-500 rounded-sm shadow-2xl ${
             isFullResLoaded ? 'opacity-100' : 'opacity-0 absolute'
           }`}
         />
       </div>
-
-      {/* Minimal Category Pill at Bottom */}
-      {photo.category && (
-        <div
-          onClick={(e) => e.stopPropagation()}
-          className="absolute bottom-5 inset-x-0 flex justify-center px-6 z-30 pointer-events-none"
-        >
-          <span className="pointer-events-auto inline-flex items-center gap-1.5 text-[11px] font-mono text-[#C5BDAE] px-3 py-1 rounded-full bg-[#08090B]/80 backdrop-blur-md border border-white/10">
-            <Tag className="w-3 h-3" />
-            {photo.category}
-          </span>
-        </div>
-      )}
     </div>
   )
 }

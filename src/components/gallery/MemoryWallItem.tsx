@@ -79,13 +79,6 @@ export const MemoryWallItem: React.FC<MemoryWallItemProps> = ({
         />
       )}
 
-      {/* Top-Left Frosted Glass Badge (Dribbble Masonry Style) */}
-      <div className="absolute top-3 left-3 z-10 pointer-events-none">
-        <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-md border border-white/25 text-[10px] font-medium tracking-[0.08em] uppercase text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.45)] shadow-sm">
-          IMAGE - {labelIndex}
-        </span>
-      </div>
-
       {/* Subtle Hover Expand */}
       <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
         <span className="inline-flex p-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-white">

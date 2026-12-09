@@ -13,7 +13,6 @@ interface FinalFrameProps {
 
 export const FinalFrame: React.FC<FinalFrameProps> = ({
   onReplayClick,
-  totalPhotos = 191,
 }) => {
   const sectionRef = useRef<HTMLDivElement>(null)
   const textContainerRef = useRef<HTMLDivElement>(null)
@@ -107,20 +106,20 @@ export const FinalFrame: React.FC<FinalFrameProps> = ({
     >
       <EditorialContainer>
         {/* 1. Main Headline & Emotional Message */}
-        <div ref={textContainerRef} className="max-w-4xl mx-auto text-center space-y-6 sm:space-y-8 mb-16 sm:mb-20">
-          <h2 className="final-reveal font-editorial text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-light text-[#F4F1EA] leading-[0.88] tracking-[-0.035em]">
+        <div ref={textContainerRef} className="max-w-4xl mx-auto text-center space-y-7 sm:space-y-9 mb-16 sm:mb-20">
+          <h2 className="final-reveal font-editorial text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-light text-[#F4F1EA] leading-[0.88] tracking-[-0.035em] [text-shadow:0_10px_40px_rgba(0,0,0,0.7)]">
             FOUR YEARS DOWN.
             <br />
-            <span className="text-[#C5BDAE]">A LIFETIME TO GO.</span>
+            <span className="text-[#D7CCB8]">A LIFETIME TO GO.</span>
           </h2>
 
           <div className="final-reveal max-w-2xl mx-auto pt-2">
-            <p className="font-editorial italic text-xl sm:text-2xl md:text-3xl text-[#F4F1EA]/90 font-light leading-relaxed">
+            <p className="font-editorial italic text-xl sm:text-3xl md:text-[2rem] text-[#F4F1EA]/95 font-light leading-relaxed">
               "We came here as individuals. We leave with stories, memories, and people who will always be a part of our journey."
             </p>
           </div>
 
-          <div className="final-reveal w-16 h-[1px] bg-[#C5BDAE]/60 mx-auto" />
+          <div className="final-reveal w-20 h-[1px] bg-[#C5BDAE]/70 mx-auto" />
         </div>
 
         {/* 2. Cinematic Closing Group Photograph Spread */}
@@ -172,12 +171,11 @@ export const FinalFrame: React.FC<FinalFrameProps> = ({
 
           {/* Gratitude & Credits */}
           <div className="pt-8 border-t border-white/[0.08] space-y-6">
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#93969B]/70">
-              <span className="flex items-center gap-1.5">
+            <div className="flex items-center justify-center text-xs font-mono text-[#C5BDAE]/80 tracking-[0.2em]">
+              <span className="flex items-center gap-2">
                 <Heart className="w-3.5 h-3.5 text-rose-400" />
                 DEDICATED TO EVERY FRIENDSHIP OF 2023 — 2027
               </span>
-              <span>{totalPhotos} FRAMES • ONE UNBROKEN BOND</span>
             </div>
 
             <div className="pt-6 border-t border-white/[0.06]">

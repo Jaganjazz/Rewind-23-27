@@ -302,39 +302,30 @@ export const CinematicRewind: React.FC<CinematicRewindProps> = ({
       </div>
 
       {/* 4. Bottom Emotional Quote */}
+      <div className="pointer-events-none absolute bottom-0 inset-x-0 h-44 bg-gradient-to-t from-black via-black/80 to-transparent z-30" />
       <div className="cinematic-quote-container">
-        <p className="cinematic-quote-text text-base sm:text-lg md:text-xl">
+        <p className="cinematic-quote-text text-lg sm:text-2xl md:text-[1.65rem]">
           "You only know the value of a moment when it becomes a memory."
         </p>
       </div>
 
-      {/* 5. Bottom HUD Controls */}
+      {/* 5. Minimal Bottom Controls */}
       <footer className="cinematic-hud-bottom">
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setIsPlaying((prev) => !prev)}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/15 bg-[#08090B]/80 backdrop-blur-md text-[#F4F1EA] hover:border-[#C5BDAE]/60 transition-all text-xs font-mono tracking-widest uppercase cursor-pointer"
+            className="p-2 rounded-full border border-white/15 bg-[#08090B]/70 backdrop-blur-md text-[#C5BDAE] hover:text-[#F4F1EA] hover:border-[#C5BDAE]/60 transition-all cursor-pointer"
             title={isPlaying ? 'Pause marquee' : 'Resume marquee'}
             aria-label={isPlaying ? 'Pause marquee' : 'Resume marquee'}
           >
-            {isPlaying ? (
-              <>
-                <Pause className="w-3.5 h-3.5 text-[#C5BDAE]" />
-                <span className="hidden sm:inline text-[10px]">PAUSE</span>
-              </>
-            ) : (
-              <>
-                <Play className="w-3.5 h-3.5 text-[#C5BDAE]" />
-                <span className="hidden sm:inline text-[10px]">PLAY</span>
-              </>
-            )}
+            {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
           </button>
 
           <button
             type="button"
             onClick={cycleSpeed}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-white/10 bg-[#08090B]/70 text-[#C5BDAE] hover:border-white/25 transition-colors text-[10px] font-mono tracking-widest cursor-pointer"
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-white/10 bg-[#08090B]/70 text-[#C5BDAE] hover:border-white/25 transition-colors text-[10px] font-mono tracking-widest cursor-pointer"
             title="Cycle marquee speed"
             aria-label="Cycle marquee speed"
           >
@@ -346,11 +337,11 @@ export const CinematicRewind: React.FC<CinematicRewindProps> = ({
         <button
           type="button"
           onClick={handleScrollToTimeline}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#C5BDAE]/30 bg-[#111317]/85 text-[#C5BDAE] hover:text-[#F4F1EA] hover:border-[#C5BDAE] transition-all text-[10px] font-mono tracking-widest uppercase cursor-pointer"
-          title="Continue to story timeline chapters"
+          className="p-2 rounded-full border border-[#C5BDAE]/30 bg-[#111317]/80 text-[#C5BDAE] hover:text-[#F4F1EA] hover:border-[#C5BDAE] transition-all cursor-pointer"
+          title="Continue to memories"
+          aria-label="Continue to memories"
         >
-          <span className="hidden sm:inline">EXPLORE CHAPTERS</span>
-          <ArrowDown className="w-3 h-3" />
+          <ArrowDown className="w-3.5 h-3.5" />
         </button>
       </footer>
 

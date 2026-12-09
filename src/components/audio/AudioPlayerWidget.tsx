@@ -32,12 +32,9 @@ export const AudioPlayerWidget: React.FC<{ compact?: boolean; className?: string
             }`}
           />
           <span className="text-[11px] font-sans tracking-[0.2em] text-[#F4F1EA] uppercase font-medium">
-            NANBAN — THE FRIENDSHIP THEME
+            NANBAN
           </span>
         </div>
-        <span className="text-[10px] text-[#C5BDAE] font-mono tracking-widest uppercase">
-          SOUNDTRACK
-        </span>
       </div>
 
       {/* Progress Bar & Timestamps */}

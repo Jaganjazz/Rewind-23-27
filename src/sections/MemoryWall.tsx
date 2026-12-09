@@ -88,13 +88,6 @@ export const MemoryWall: React.FC<MemoryWallProps> = ({ photos }) => {
   return (
     <section id="memory-wall" className="py-20 sm:py-28 bg-[#000000] text-[#F4F1EA] border-b border-white/[0.10]">
       <EditorialContainer>
-        {/* Clean Section Header */}
-        <div className="mb-8">
-          <h2 className="font-editorial text-4xl sm:text-6xl font-light text-[#F4F1EA] leading-[0.95] tracking-[-0.03em]">
-            Memory Gallery
-          </h2>
-        </div>
-
         {/* Clean Filter Pills */}
         <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-none border-b border-white/[0.08]">
           <button
@@ -106,7 +99,7 @@ export const MemoryWall: React.FC<MemoryWallProps> = ({ photos }) => {
                 : 'bg-[#111317] text-[#93969B] hover:text-[#F4F1EA] border border-white/10'
             }`}
           >
-            All ({displayablePhotos.length})
+            All
           </button>
 
           <button

@@ -87,13 +87,6 @@ export const PhotoCard: React.FC<PhotoCardProps> = ({
         />
       )}
 
-      {/* Top-Left Frosted Glass Badge (Dribbble Masonry Style) */}
-      <div className="absolute top-3 left-3 z-20 flex items-center gap-2 pointer-events-none">
-        <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-md border border-white/25 text-[10px] font-medium tracking-[0.08em] uppercase text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.45)] shadow-sm">
-          IMAGE - {index + 1}
-        </span>
-      </div>
-
       {/* Optional Multi-Select Checkbox */}
       {onToggleSelect && (
         <div
