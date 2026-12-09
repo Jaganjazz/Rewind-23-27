@@ -11,19 +11,6 @@
   font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
 }
 
-/* 3D Perspective Stage Container */
-.cinematic-stage-container {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  perspective: 1200px;
-  perspective-origin: 50% 50%;
-  transform-style: preserve-3d;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 /* Fullscreen Deep Vignette Overlay */
 .cinematic-vignette {
   position: absolute;
@@ -31,9 +18,9 @@
   pointer-events: none;
   background: radial-gradient(
     ellipse at center,
-    transparent 20%,
-    rgba(8, 9, 11, 0.45) 55%,
-    rgba(0, 0, 0, 0.88) 85%,
+    transparent 30%,
+    rgba(8, 9, 11, 0.35) 65%,
+    rgba(0, 0, 0, 0.85) 90%,
     #000000 100%
   );
   z-index: 25;
@@ -52,7 +39,7 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(197, 189, 174, 0.045) 0%,
+    rgba(197, 189, 174, 0.05) 0%,
     rgba(212, 175, 55, 0.015) 35%,
     transparent 70%
   );
@@ -101,106 +88,119 @@
   will-change: opacity;
 }
 
-/* Hero Photograph Frame */
-.cinematic-hero-wrapper {
-  position: relative;
-  z-index: 30;
-  max-width: 90vw;
-  max-height: 78vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: box-shadow 0.4s ease;
-  will-change: transform, opacity, filter;
+/* Infinite Marquee Keyframes */
+@keyframes rewindMarqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
-.cinematic-hero-frame {
-  position: relative;
-  border-radius: 8px;
-  overflow: hidden;
-  background: #08090B;
-  box-shadow:
-    0 25px 70px -15px rgba(0, 0, 0, 0.95),
-    0 10px 30px -5px rgba(0, 0, 0, 0.8),
-    0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 0 45px rgba(197, 189, 174, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+@keyframes rewindMarqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
-.cinematic-hero-frame img {
-  display: block;
+.marquee-stage {
+  position: relative;
+  z-index: 15;
   width: 100%;
-  height: 100%;
-  object-fit: contain;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  padding: 4.5rem 0 6.5rem;
 }
 
-.cinematic-hero-wrapper:hover .cinematic-hero-frame img {
-  transform: scale(1.02);
-}
-
-/* Surrounding Floating Photo Card */
-.cinematic-floating-card {
-  position: absolute;
-  border-radius: 6px;
+.marquee-row {
+  position: relative;
+  width: 100%;
   overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.marquee-track-left {
+  animation-name: rewindMarqueeLeft;
+}
+
+.marquee-track-right {
+  animation-name: rewindMarqueeRight;
+}
+
+.marquee-row:hover .marquee-track {
+  animation-play-state: paused !important;
+}
+
+.marquee-card {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0D0E12;
   cursor: pointer;
-  background: #08090B;
-  transition: filter 0.4s ease, opacity 0.4s ease, border-color 0.4s ease;
-  will-change: transform, opacity, filter;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow:
-    0 15px 35px -10px rgba(0, 0, 0, 0.85),
-    0 0 0 1px rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.85);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, opacity 0.3s ease;
 }
 
-.cinematic-floating-card:hover {
-  border-color: rgba(197, 189, 174, 0.4);
-  opacity: 0.9 !important;
-  filter: blur(0px) !important;
-  z-index: 35 !important;
+.marquee-card:hover {
+  transform: scale(1.035);
+  border-color: rgba(197, 189, 174, 0.55);
+  opacity: 1 !important;
+  z-index: 20;
 }
 
-.cinematic-floating-card img {
+.marquee-card img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   pointer-events: none;
 }
 
-/* Subtle Polaroid/Card Bottom Edge Metadata (hidden unless hovered or focused) */
-.cinematic-card-meta {
+.marquee-card-caption {
   position: absolute;
-  bottom: 0;
   inset-x: 0;
+  bottom: 0;
+  padding: 18px 10px 8px;
   background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
-  padding: 6px 8px;
-  font-family: var(--font-sans, system-ui);
-  font-size: 9px;
-  letter-spacing: 0.15em;
-  color: #C5BDAE;
+  font-size: 10px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+  color: #C5BDAE;
   opacity: 0;
   transition: opacity 0.25s ease;
+  pointer-events: none;
 }
 
-.cinematic-floating-card:hover .cinematic-card-meta,
-.cinematic-hero-wrapper:hover .cinematic-card-meta {
+.marquee-card:hover .marquee-card-caption {
   opacity: 1;
 }
 
 /* Emotional Quote Display */
 .cinematic-quote-container {
   position: absolute;
-  bottom: 3.5rem;
+  bottom: 3.75rem;
   left: 50%;
   transform: translateX(-50%);
   z-index: 32;
   text-align: center;
-  width: 90%;
-  max-width: 680px;
+  width: 92%;
+  max-width: 700px;
   pointer-events: none;
 }
 
@@ -211,22 +211,13 @@
   color: #C5BDAE;
   letter-spacing: 0.08em;
   line-height: 1.35;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
-}
-
-.cinematic-quote-sub {
-  font-family: var(--font-sans, system-ui);
-  font-size: 9px;
-  letter-spacing: 0.28em;
-  color: rgba(147, 150, 155, 0.7);
-  text-transform: uppercase;
-  margin-top: 6px;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.95);
 }
 
 /* Minimalist HUD / Controls Overlay */
 .cinematic-hud-top {
   position: absolute;
-  top: 1.5rem;
+  top: 1.25rem;
   inset-x: 0;
   padding: 0 2rem;
   display: flex;
@@ -238,7 +229,7 @@
 
 .cinematic-hud-bottom {
   position: absolute;
-  bottom: 1.25rem;
+  bottom: 1rem;
   inset-x: 0;
   padding: 0 2rem;
   display: flex;
@@ -248,31 +239,22 @@
   pointer-events: auto;
 }
 
-/* Scrub / Progress Bar */
-.cinematic-progress-bar {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  height: 2px;
-  background: rgba(197, 189, 174, 0.25);
-  width: 100%;
-  z-index: 38;
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+  }
 }
 
-.cinematic-progress-fill {
-  height: 100%;
-  background: #C5BDAE;
-  box-shadow: 0 0 10px rgba(197, 189, 174, 0.8);
-  transition: width 0.1s linear;
-}
-
-/* Responsive adjustments */
 @media (max-width: 768px) {
+  .marquee-stage {
+    gap: 0.75rem;
+    padding: 4rem 0 6.5rem;
+  }
   .cinematic-quote-container {
-    bottom: 4.5rem;
+    bottom: 4.25rem;
   }
   .cinematic-quote-text {
-    font-size: 1.05rem;
+    font-size: 1rem;
   }
   .cinematic-hud-top {
     padding: 0 1rem;
@@ -280,7 +262,6 @@
   }
   .cinematic-hud-bottom {
     padding: 0 1rem;
-    bottom: 1rem;
+    bottom: 0.85rem;
   }
 }
-
