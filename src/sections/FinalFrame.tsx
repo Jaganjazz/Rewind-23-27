@@ -4,7 +4,7 @@ import { prefersReducedMotion } from '@/animations/motion'
 import { EditorialContainer } from '@/components/editorial/EditorialGrid'
 import { CreatorCredit } from '@/components/editorial/CreatorCredit'
 import { AudioPlayerWidget } from '@/components/audio/AudioPlayerWidget'
-import { RotateCcw, Heart, Sparkles, Film } from 'lucide-react'
+import { RotateCcw, Heart } from 'lucide-react'
 
 interface FinalFrameProps {
   onReplayClick?: () => void
@@ -106,14 +106,6 @@ export const FinalFrame: React.FC<FinalFrameProps> = ({
       className="relative pt-24 pb-32 sm:py-36 lg:py-44 bg-[#08090B] text-[#F4F1EA] overflow-x-clip select-none"
     >
       <EditorialContainer>
-        {/* Section Pill Marker */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#C5BDAE]/30 bg-[#111317] text-[#C5BDAE] text-[10px] sm:text-xs font-mono uppercase tracking-[0.25em]">
-            <Sparkles className="w-3.5 h-3.5 text-[#C5BDAE]" />
-            THE FINAL SEQUENCE • EPILOGUE
-          </div>
-        </div>
-
         {/* 1. Main Headline & Emotional Message */}
         <div ref={textContainerRef} className="max-w-4xl mx-auto text-center space-y-6 sm:space-y-8 mb-16 sm:mb-20">
           <h2 className="final-reveal font-editorial text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-light text-[#F4F1EA] leading-[0.88] tracking-[-0.035em]">
@@ -147,26 +139,6 @@ export const FinalFrame: React.FC<FinalFrameProps> = ({
             {/* Deep Vignette & Dark Atmospheric Edge Overlays */}
             <div className="absolute inset-0 vignette-cinematic opacity-65 pointer-events-none" />
             <div className="absolute inset-0 bg-[#C5BDAE]/[0.03] mix-blend-color pointer-events-none" />
-
-            {/* Corner Notations */}
-            <div className="absolute top-3 left-3 sm:top-5 sm:left-5 pointer-events-none">
-              <span className="px-2.5 py-1 rounded bg-[#08090B]/85 backdrop-blur-md border border-[#C5BDAE]/30 text-[#C5BDAE] text-[10px] font-mono tracking-widest uppercase">
-                THE FINAL FRAME • REEL 04
-              </span>
-            </div>
-
-            <div className="absolute bottom-3 right-3 sm:bottom-5 sm:right-5 pointer-events-none text-[10px] font-mono text-white/70 bg-[#08090B]/85 backdrop-blur-md px-2.5 py-1 rounded border border-white/10 hidden sm:block">
-              5712 × 3213 PX • ORIGINAL MASTER
-            </div>
-          </div>
-
-          {/* Photo Caption Bar */}
-          <div className="p-3.5 sm:p-4 bg-[#08090B] border-t border-white/[0.08] flex items-center justify-between text-xs font-mono text-[#93969B]">
-            <div className="flex items-center gap-2">
-              <Film className="w-3.5 h-3.5 text-[#C5BDAE]" />
-              <span className="text-[#F4F1EA] font-sans">Departmental Milestone Assembly</span>
-            </div>
-            <span>SAVE_20260907_210537.jpg</span>
           </div>
         </div>
 

@@ -6,7 +6,7 @@ import { distributeIntoMasonryColumns } from '@/utils/photoUtils'
 import { useMasonryColumnCount } from '@/hooks/useMasonryColumnCount'
 import { EditorialContainer } from '@/components/editorial/EditorialGrid'
 import { MemoryWallItem } from '@/components/gallery/MemoryWallItem'
-import { Film, Calendar, Folder, MoveRight, Sparkles, Maximize2 } from 'lucide-react'
+import { Maximize2 } from 'lucide-react'
 
 function toMemoryPhoto(p: FolderPhoto, chapter: FolderChapter, idx = 1): MemoryPhoto {
   return {
@@ -30,7 +30,7 @@ function toMemoryPhoto(p: FolderPhoto, chapter: FolderChapter, idx = 1): MemoryP
     dateTaken: p.date,
     chapter: chapter.id,
     category: chapter.title,
-    caption: chapter.title,
+    caption: null,
     exif: p.date ? { DateTime: p.date } : null,
   }
 }
@@ -46,17 +46,12 @@ interface FolderChapterSectionProps {
 
 export const FolderChapterSection: React.FC<FolderChapterSectionProps> = ({
   chapter,
-  isLastChapter = false,
-  nextChapter = null,
-  totalChapters = 19,
-  totalPhotos = 191,
   onPhotoClick,
 }) => {
   const sectionRef = useRef<HTMLDivElement>(null)
   const headerRef = useRef<HTMLDivElement>(null)
   const featuredFrameRef = useRef<HTMLDivElement>(null)
   const masonryRef = useRef<HTMLDivElement>(null)
-  const transitionRef = useRef<HTMLDivElement>(null)
 
   const baseColCount = useMasonryColumnCount(3)
 
@@ -172,32 +167,10 @@ export const FolderChapterSection: React.FC<FolderChapterSectionProps> = ({
           })
         }
       }
-
-      // 4. Exit Transition Card Reveal
-      if (transitionRef.current && !isLastChapter) {
-        const card = transitionRef.current.querySelector('.transition-card')
-        if (card) {
-          gsap.fromTo(
-            card,
-            { scale: 0.97, opacity: 0.6 },
-            {
-              scale: 1,
-              opacity: 1,
-              ease: 'power2.out',
-              scrollTrigger: {
-                trigger: transitionRef.current,
-                start: 'top 85%',
-                end: 'center center',
-                scrub: 0.5,
-              },
-            }
-          )
-        }
-      }
     }, sectionRef)
 
     return () => ctx.revert()
-  }, [chapter.id, remainingMemoryPhotos.length, isLastChapter])
+  }, [chapter.id, remainingMemoryPhotos.length])
 
   return (
     <article
@@ -207,66 +180,24 @@ export const FolderChapterSection: React.FC<FolderChapterSectionProps> = ({
       data-chapter-number={chapter.number}
       data-chapter-title={chapter.title}
     >
-      {/* 1. Chapter Intro Header with Metadata & Text Masking */}
-      <header ref={headerRef} className="pt-20 sm:pt-28 pb-12 sm:pb-16 border-b border-white/[0.08]">
+      {/* 1. Chapter Intro Header */}
+      <header ref={headerRef} className="pt-16 sm:pt-20 pb-8 sm:pb-10 border-b border-white/[0.08]">
         <EditorialContainer>
-          <div className="space-y-5 max-w-5xl">
-            {/* Folder & Chapter Badges */}
-            <div className="reveal-fade flex flex-wrap items-center gap-3">
+          <div className="space-y-4 max-w-5xl">
+            <div className="reveal-fade flex items-center gap-3">
               <span className="font-mono text-xs tracking-[0.22em] text-[#C5BDAE] uppercase font-bold px-3 py-1 rounded-md border border-[#C5BDAE]/35 bg-[#111317]">
                 CHAPTER {chapter.number}
               </span>
-
-              {chapter.parentFolder && (
-                <span className="text-[11px] tracking-wider text-[#C5BDAE]/85 px-2.5 py-0.5 rounded-md bg-white/[0.06] border border-white/10">
-                  {chapter.parentFolder}
-                </span>
-              )}
-
-              <span className="flex items-center gap-1.5 text-xs text-[#93969B]">
-                <Folder className="w-3.5 h-3.5 text-[#C5BDAE]" />
-                <span className="truncate max-w-[240px] sm:max-w-none">{chapter.folderPath.trim()}</span>
-              </span>
-
-              <span className="hidden sm:inline w-1 h-1 rounded-full bg-white/20" />
-
-              <span className="flex items-center gap-1.5 text-xs text-[#93969B]">
-                <Calendar className="w-3.5 h-3.5 text-[#C5BDAE]" />
-                <span>{chapter.dateRange}</span>
+              <span className="text-xs font-mono text-[#93969B]">
+                {chapter.photoCount} Photos
               </span>
             </div>
 
             {/* Oversized Masked Chapter Title */}
             <div className="overflow-hidden">
-              <h2 className="mask-inner font-editorial text-5xl sm:text-7xl md:text-8xl font-light text-[#F4F1EA] leading-[0.9] tracking-[-0.03em]">
+              <h2 className="mask-inner font-editorial text-4xl sm:text-6xl md:text-7xl font-light text-[#F4F1EA] leading-[0.95] tracking-[-0.03em]">
                 {chapter.title}
               </h2>
-            </div>
-
-            {/* Subtitle & Narrative */}
-            <div className="reveal-fade grid grid-cols-1 md:grid-cols-12 gap-8 pt-2 items-baseline">
-              <div className="md:col-span-4">
-                <span className="block font-sans text-xs tracking-[0.2em] uppercase text-[#C5BDAE] font-medium mb-2">
-                  {chapter.subtitle}
-                </span>
-                {chapter.quote && (
-                  <p className="font-editorial italic text-xl sm:text-2xl text-[#F4F1EA]/90 font-light leading-snug">
-                    "{chapter.quote}"
-                  </p>
-                )}
-              </div>
-
-              <div className="md:col-span-8">
-                <p className="font-sans text-base sm:text-lg text-[#93969B] leading-relaxed font-light">
-                  {chapter.description}
-                </p>
-                <div className="mt-4 flex items-center gap-4 text-xs text-[#C5BDAE]">
-                  <span className="flex items-center gap-1.5">
-                    <Film className="w-3.5 h-3.5 text-[#C5BDAE]" />
-                    {chapter.photoCount} Photographs
-                  </span>
-                </div>
-              </div>
             </div>
           </div>
         </EditorialContainer>
@@ -312,15 +243,9 @@ export const FolderChapterSection: React.FC<FolderChapterSectionProps> = ({
                   </span>
                 </div>
 
-                {/* Hover Caption & Expand */}
-                <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/75 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none flex items-end justify-between gap-2">
-                  <div>
-                    <p className="text-sm font-medium text-[#F4F1EA]">{chapter.title}</p>
-                    <p className="text-xs text-[#C5BDAE]">
-                      {featuredFolderPhoto.width} × {featuredFolderPhoto.height} px • {featuredFolderPhoto.date || chapter.dateRange}
-                    </p>
-                  </div>
-                  <span className="p-2 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white">
+                {/* Hover Expand Icon */}
+                <div className="absolute bottom-3.5 right-3.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                  <span className="inline-flex p-2 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-white">
                     <Maximize2 className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -357,47 +282,6 @@ export const FolderChapterSection: React.FC<FolderChapterSectionProps> = ({
           )}
         </EditorialContainer>
       </section>
-
-      {/* 3. Chapter Exit Transition Card */}
-      {!isLastChapter && nextChapter && (
-        <div ref={transitionRef} className="py-16 sm:py-24 text-center bg-[#08090B] relative overflow-hidden">
-          <EditorialContainer>
-            <div className="transition-card max-w-lg mx-auto space-y-4 p-8 rounded-2xl border border-white/[0.08] bg-[#111317]/60 backdrop-blur-md shadow-2xl">
-              <span className="text-[10px] font-mono tracking-[0.28em] text-[#C5BDAE] uppercase font-semibold flex items-center justify-center gap-2">
-                <span>CHAPTER {chapter.number} CONCLUDED</span>
-                <MoveRight className="w-3.5 h-3.5 text-[#C5BDAE]" />
-              </span>
-              <div className="w-12 h-[1px] bg-[#C5BDAE]/40 mx-auto" />
-              <p className="font-editorial italic text-2xl sm:text-3xl text-[#F4F1EA] font-light">
-                Next: {nextChapter.title}
-              </p>
-              <p className="text-xs font-sans text-[#93969B]">
-                Scroll to enter Chapter {nextChapter.number} ({nextChapter.photoCount} photos)
-              </p>
-            </div>
-          </EditorialContainer>
-        </div>
-      )}
-
-      {/* Final Chapter Completion Milestone */}
-      {isLastChapter && (
-        <div className="py-20 sm:py-28 text-center bg-[#000000] border-t border-white/[0.10]">
-          <EditorialContainer>
-            <div className="max-w-xl mx-auto space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#C5BDAE]/30 bg-[#111317] text-[#C5BDAE] text-xs font-mono uppercase tracking-widest">
-                <Sparkles className="w-3.5 h-3.5 text-[#C5BDAE]" />
-                {totalChapters} FOLDER CHAPTERS • {totalPhotos} MOMENTS ARCHIVED
-              </div>
-              <h3 className="font-editorial text-4xl sm:text-6xl text-[#F4F1EA] font-light">
-                Four Years, One Brotherhood.
-              </h3>
-              <p className="font-sans text-sm sm:text-base text-[#93969B] leading-relaxed font-light">
-                "From our first hesitant hello in Year 1 to every summit, fest, bus journey, and milestone—these memories belong to us forever."
-              </p>
-            </div>
-          </EditorialContainer>
-        </div>
-      )}
     </article>
   )
 }

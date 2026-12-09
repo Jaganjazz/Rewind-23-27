@@ -89,19 +89,10 @@ export const MemoryWall: React.FC<MemoryWallProps> = ({ photos }) => {
     <section id="memory-wall" className="py-20 sm:py-28 bg-[#000000] text-[#F4F1EA] border-b border-white/[0.10]">
       <EditorialContainer>
         {/* Clean Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div className="space-y-2.5 max-w-2xl">
-            <h2 className="font-editorial text-4xl sm:text-6xl font-light text-[#F4F1EA] leading-[0.95] tracking-[-0.03em]">
-              Memory Gallery
-            </h2>
-            <p className="font-sans text-sm sm:text-base text-[#93969B] leading-relaxed font-light">
-              Every shared frame arranged in its natural proportions across {displayablePhotos.length} photographs.
-            </p>
-          </div>
-
-          <div className="text-xs font-sans text-[#93969B]">
-            Showing <span className="text-[#F4F1EA] font-medium">{filteredPhotos.length}</span> of {displayablePhotos.length} frames
-          </div>
+        <div className="mb-8">
+          <h2 className="font-editorial text-4xl sm:text-6xl font-light text-[#F4F1EA] leading-[0.95] tracking-[-0.03em]">
+            Memory Gallery
+          </h2>
         </div>
 
         {/* Clean Filter Pills */}

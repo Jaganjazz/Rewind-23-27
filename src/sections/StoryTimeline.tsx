@@ -108,10 +108,9 @@ export const StoryTimeline: React.FC<StoryTimelineProps> = ({
       <div className="sticky top-16 sm:top-20 z-30 w-full bg-[#08090B]/95 backdrop-blur-md border-b border-white/[0.10] py-2.5 px-4 sm:px-8 lg:px-16 flex items-center justify-between text-xs font-mono shadow-md">
         {/* Left: Section Label & Mode Switcher */}
         <div className="flex items-center gap-3 shrink-0 mr-4">
-          <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-[#111317] border border-white/10 text-[10px] uppercase font-bold text-[#C5BDAE]">
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#111317] border border-white/10 text-[10px] uppercase font-bold text-[#C5BDAE]">
             <FolderGit2 className="w-3 h-3 text-[#C5BDAE]" />
-            <span className="hidden sm:inline">FOLDER CHRONOLOGY</span>
-            <span>({sortedFolderChapters.length} CHAPTERS • {totalFolderPhotos} FRAMES)</span>
+            <span>CHAPTERS ({sortedFolderChapters.length})</span>
           </div>
 
           {/* Mode Switcher */}

@@ -36,7 +36,7 @@ export function folderPhotosToMemoryPhotos(chapters: FolderChapter[]): MemoryPho
         dateTaken: p.date,
         chapter: ch.id,
         category: ch.title,
-        caption: ch.title,
+        caption: null,
         exif: p.date ? { DateTime: p.date } : null,
       })
     }

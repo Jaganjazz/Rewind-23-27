@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react'
 import type { MemoryPhoto } from '@/data/types'
-import { X, ChevronLeft, ChevronRight, Download, Camera, Tag } from 'lucide-react'
+import { X, ChevronLeft, ChevronRight, Download, Tag } from 'lucide-react'
 
 interface MemoryLightboxProps {
   photo: MemoryPhoto | null
@@ -91,12 +91,8 @@ export const MemoryLightbox: React.FC<MemoryLightboxProps> = ({
       {/* Top Bar: Counter & Controls */}
       <div className="absolute top-0 inset-x-0 h-16 sm:h-20 px-6 sm:px-10 flex items-center justify-between z-30 pointer-events-none">
         <div className="flex items-center gap-3 pointer-events-auto">
-          <span className="font-mono text-xs text-[#C5BDAE] tracking-widest uppercase font-semibold">
-            FIG. {photo.order ?? currentIndex + 1}
-          </span>
-          <span className="w-4 h-[1px] bg-white/20" />
           <span className="font-mono text-xs text-[#93969B]">
-            {currentIndex + 1} OF {allPhotos.length}
+            {currentIndex + 1} / {allPhotos.length}
           </span>
         </div>
 
@@ -178,44 +174,18 @@ export const MemoryLightbox: React.FC<MemoryLightboxProps> = ({
         />
       </div>
 
-      {/* Bottom Editorial Caption Bar */}
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#08090B] via-[#08090B]/90 to-transparent pt-8 pb-5 px-6 sm:px-10 z-30 pointer-events-auto"
-      >
-        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 text-xs">
-          <div>
-            <p className="font-mono text-sm text-[#F4F1EA] font-medium tracking-tight">
-              {photo.filename}
-            </p>
-            {photo.caption && (
-              <p className="font-editorial italic text-base text-[#C5BDAE] mt-0.5 font-light">
-                "{photo.caption}"
-              </p>
-            )}
-          </div>
-
-          <div className="flex items-center gap-3 text-[11px] font-mono text-[#93969B] flex-wrap">
-            {photo.category && (
-              <span className="flex items-center gap-1 text-[#C5BDAE] px-2 py-0.5 rounded bg-white/[0.06] border border-white/10">
-                <Tag className="w-3 h-3" />
-                {photo.category}
-              </span>
-            )}
-            {photo.exif && (
-              <span className="flex items-center gap-1 text-[#93969B]">
-                <Camera className="w-3 h-3" />
-                {photo.exif.Model || 'Camera'}
-              </span>
-            )}
-            <span>
-              {photo.width && photo.height ? `${photo.width} × ${photo.height} px` : ''}
-            </span>
-            <span>•</span>
-            <span>{photo.fileSizeFormatted}</span>
-          </div>
+      {/* Minimal Category Pill at Bottom */}
+      {photo.category && (
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="absolute bottom-5 inset-x-0 flex justify-center px-6 z-30 pointer-events-none"
+        >
+          <span className="pointer-events-auto inline-flex items-center gap-1.5 text-[11px] font-mono text-[#C5BDAE] px-3 py-1 rounded-full bg-[#08090B]/80 backdrop-blur-md border border-white/10">
+            <Tag className="w-3 h-3" />
+            {photo.category}
+          </span>
         </div>
-      </div>
+      )}
     </div>
   )
 }

@@ -42,12 +42,6 @@ export const PhotoCard: React.FC<PhotoCardProps> = ({
       ? `${photo.aspectRatio}`
       : '4 / 3'
 
-  const dimensionsLabel = naturalDimensions
-    ? `${naturalDimensions.width} × ${naturalDimensions.height}`
-    : photo.width && photo.height
-      ? `${photo.width} × ${photo.height}`
-      : null
-
   return (
     <div
       onClick={() => onOpenModal(photo)}
@@ -119,17 +113,9 @@ export const PhotoCard: React.FC<PhotoCardProps> = ({
         </div>
       )}
 
-      {/* Subtle Hover Bar */}
-      <div className="absolute inset-x-0 bottom-0 p-3.5 z-20 bg-gradient-to-t from-black/75 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none flex items-end justify-between gap-2">
-        <div className="min-w-0">
-          <p className="text-xs font-medium text-[#F4F1EA] truncate">
-            {photo.category || 'Memory Frame'}
-          </p>
-          {dimensionsLabel && (
-            <p className="text-[10px] text-[#C5BDAE] mt-0.5">{dimensionsLabel}</p>
-          )}
-        </div>
-        <span className="p-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white shrink-0">
+      {/* Subtle Hover Expand */}
+      <div className="absolute bottom-3 right-3 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+        <span className="inline-flex p-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-white">
           <Maximize2 className="w-3 h-3" />
         </span>
       </div>

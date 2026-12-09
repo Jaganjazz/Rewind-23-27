@@ -6,7 +6,6 @@ import { MemoryLightbox } from '@/components/gallery/MemoryLightbox'
 import {
   Play,
   Pause,
-  Sparkles,
   ArrowDown,
   Maximize2,
   Minimize2,
@@ -114,9 +113,6 @@ const MarqueeRow: React.FC<MarqueeRowProps> = ({
               loading="eager"
               decoding="async"
             />
-            <div className="marquee-card-caption">
-              <span className="block truncate">{photo.category || 'Memory'}</span>
-            </div>
           </div>
         )
       })}
@@ -260,25 +256,8 @@ export const CinematicRewind: React.FC<CinematicRewindProps> = ({
       {/* Optical Film Burn Overlay */}
       <FilmBurnEffect ref={filmBurnRef} />
 
-      {/* 2. Top HUD Bar */}
-      <header className="cinematic-hud-top">
-        <div className="flex items-center gap-3">
-          <span className="w-2 h-2 rounded-full bg-[#C5BDAE] animate-pulse" />
-          <div className="flex flex-col">
-            <span className="font-mono text-[10px] tracking-[0.28em] text-[#C5BDAE] uppercase font-semibold">
-              THE REWIND • INFINITE MEMORY STREAM
-            </span>
-            <span className="text-[11px] font-editorial italic text-white/75 hidden sm:inline">
-              2023 — 2027 • {diversePool.length} Archived Moments
-            </span>
-          </div>
-        </div>
-
-        <div className="hidden md:flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-[#08090B]/70 backdrop-blur-md text-[#C5BDAE] text-[11px] font-editorial tracking-wider">
-          <Sparkles className="w-3 h-3 text-[#C5BDAE]" />
-          <span>Hover any strip to pause • Click to inspect</span>
-        </div>
-
+      {/* 2. Top Fullscreen Control */}
+      <header className="cinematic-hud-top justify-end">
         <button
           type="button"
           onClick={toggleFullscreen}

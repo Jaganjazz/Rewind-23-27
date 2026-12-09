@@ -14,7 +14,6 @@ export const CinematicHero: React.FC<CinematicHeroProps> = ({
   const containerRef = useRef<HTMLDivElement>(null)
   const bgImageRef = useRef<HTMLImageElement>(null)
   const overlayRef = useRef<HTMLDivElement>(null)
-  const introLabelRef = useRef<HTMLDivElement>(null)
   const titleRef = useRef<HTMLHeadingElement>(null)
   const subtitleRef = useRef<HTMLDivElement>(null)
   const quoteRef = useRef<HTMLDivElement>(null)
@@ -32,7 +31,6 @@ export const CinematicHero: React.FC<CinematicHeroProps> = ({
       // 1. Initial dark state
       gsap.set(overlayRef.current, { opacity: 1 })
       gsap.set(bgImageRef.current, { scale: 1.14, opacity: 0 })
-      gsap.set(introLabelRef.current, { y: 20, opacity: 0 })
       gsap.set(titleRef.current, { y: 45, opacity: 0 })
       gsap.set(subtitleRef.current, { y: 25, opacity: 0 })
       gsap.set(quoteRef.current, { y: 20, opacity: 0 })
@@ -62,15 +60,6 @@ export const CinematicHero: React.FC<CinematicHeroProps> = ({
       )
       // Staggered typography entrance
       .to(
-        introLabelRef.current,
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.55,
-        },
-        '-=0.75'
-      )
-      .to(
         titleRef.current,
         {
           y: 0,
@@ -78,7 +67,7 @@ export const CinematicHero: React.FC<CinematicHeroProps> = ({
           duration: 0.75,
           ease: 'power4.out',
         },
-        '-=0.55'
+        '-=0.75'
       )
       .to(
         subtitleRef.current,
@@ -130,7 +119,7 @@ export const CinematicHero: React.FC<CinematicHeroProps> = ({
         })
 
         // Content fade out on scroll into next section
-        gsap.to([titleRef.current, subtitleRef.current, quoteRef.current, introLabelRef.current], {
+        gsap.to([titleRef.current, subtitleRef.current, quoteRef.current], {
           opacity: 0,
           y: -40,
           stagger: 0.05,
@@ -194,30 +183,12 @@ export const CinematicHero: React.FC<CinematicHeroProps> = ({
         <div className="absolute inset-0 bg-[#C5BDAE]/[0.03] mix-blend-color pointer-events-none" />
       </div>
 
-      {/* 2. Top Header Metadata */}
-      <div className="relative z-20 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 pt-8 flex items-center justify-between text-xs">
-        <div className="flex items-center gap-3">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#C5BDAE] animate-pulse" />
-          <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.28em] text-[#C5BDAE] uppercase font-semibold">
-            PROLOGUE • THE OPENING SEQUENCE
-          </span>
-        </div>
-      </div>
+      {/* 2. Top Spacer */}
+      <div className="relative z-20 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 pt-8" />
 
       {/* 3. Center Cinematic Typography Spread */}
       <div className="relative z-20 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 my-auto text-left">
         <div className="max-w-4xl space-y-6 sm:space-y-8">
-          {/* Small Introductory Label */}
-          <div ref={introLabelRef} className="flex items-center gap-3">
-            <span className="font-sans text-[10px] sm:text-[11px] tracking-[0.32em] text-[#C5BDAE] uppercase font-medium">
-              AN ORIGINAL CHRONICLE OF BROTHERHOOD
-            </span>
-            <span className="w-8 h-[1px] bg-[#C5BDAE]/40" />
-            <span className="font-mono text-[10px] tracking-[0.22em] text-[#93969B] uppercase hidden sm:inline">
-              2023 — 2027
-            </span>
-          </div>
-
           {/* Main Title: Massive Editorial Serif */}
           <h1
             ref={titleRef}
@@ -241,36 +212,21 @@ export const CinematicHero: React.FC<CinematicHeroProps> = ({
 
           {/* Documentary Narrative Quote */}
           <div ref={quoteRef} className="pt-2 max-w-xl">
-            <blockquote className="border-l border-[#C5BDAE]/40 pl-4 py-0.5 space-y-1">
+            <blockquote className="border-l border-[#C5BDAE]/40 pl-4 py-0.5">
               <p className="font-editorial italic text-lg sm:text-2xl text-[#F4F1EA]/90 font-light leading-snug">
                 "Some people become a part of every memory."
               </p>
-              <footer className="font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#93969B]">
-                — The Hilltop Summit • Western Ghats Expedition
-              </footer>
             </blockquote>
           </div>
         </div>
       </div>
 
-      {/* 4. Bottom Metadata & Animated Scroll Indicator */}
+      {/* 4. Bottom Animated Scroll Indicator */}
       <div
         ref={bottomBarRef}
         className="relative z-20 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 pb-8 sm:pb-12 flex flex-col sm:flex-row items-center sm:items-end justify-between gap-6"
       >
-        {/* Left: Frame Technical Metadata */}
-        <div className="hidden sm:flex flex-col text-[10px] font-mono text-[#93969B]/80 space-y-0.5">
-          <div className="flex items-center gap-2">
-            <span className="text-[#C5BDAE] font-semibold">FIG. 01</span>
-            <span>•</span>
-            <span>6560 × 3696 PX</span>
-            <span>•</span>
-            <span>LEICA OPTICS</span>
-          </div>
-          <span className="text-[9px] tracking-wider text-[#93969B]/60">
-            LOCATION : 10°14'N 77°04'E • KODAIKANAL RIDGE
-          </span>
-        </div>
+        <div className="hidden sm:block w-36" aria-hidden="true" />
 
         {/* Center/Right: Animated Scroll Cue */}
         <div

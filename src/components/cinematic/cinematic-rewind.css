@@ -172,25 +172,6 @@
   pointer-events: none;
 }
 
-.marquee-card-caption {
-  position: absolute;
-  inset-x: 0;
-  bottom: 0;
-  padding: 18px 10px 8px;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #C5BDAE;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-  pointer-events: none;
-}
-
-.marquee-card:hover .marquee-card-caption {
-  opacity: 1;
-}
-
 /* Emotional Quote Display */
 .cinematic-quote-container {
   position: absolute;
@@ -222,8 +203,12 @@
   padding: 0 2rem;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   z-index: 35;
+  pointer-events: none;
+}
+
+.cinematic-hud-top button {
   pointer-events: auto;
 }
 

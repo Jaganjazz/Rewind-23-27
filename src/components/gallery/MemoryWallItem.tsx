@@ -86,12 +86,9 @@ export const MemoryWallItem: React.FC<MemoryWallItemProps> = ({
         </span>
       </div>
 
-      {/* Subtle Hover Overlay */}
-      <div className="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-black/75 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none flex items-end justify-between gap-2">
-        <span className="text-xs font-medium text-[#F4F1EA] truncate">
-          {photo.category || 'Friendship Memory'}
-        </span>
-        <span className="p-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white shrink-0">
+      {/* Subtle Hover Expand */}
+      <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+        <span className="inline-flex p-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-white">
           <Maximize2 className="w-3 h-3" />
         </span>
       </div>
