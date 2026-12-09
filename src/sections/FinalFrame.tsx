@@ -8,9 +8,13 @@ import { RotateCcw, Heart, Sparkles, Film } from 'lucide-react'
 
 interface FinalFrameProps {
   onReplayClick?: () => void
+  totalPhotos?: number
 }
 
-export const FinalFrame: React.FC<FinalFrameProps> = ({ onReplayClick }) => {
+export const FinalFrame: React.FC<FinalFrameProps> = ({
+  onReplayClick,
+  totalPhotos = 191,
+}) => {
   const sectionRef = useRef<HTMLDivElement>(null)
   const textContainerRef = useRef<HTMLDivElement>(null)
   const imageFrameRef = useRef<HTMLDivElement>(null)
@@ -201,7 +205,7 @@ export const FinalFrame: React.FC<FinalFrameProps> = ({ onReplayClick }) => {
                 <Heart className="w-3.5 h-3.5 text-rose-400" />
                 DEDICATED TO EVERY FRIENDSHIP OF 2023 — 2027
               </span>
-              <span>153 FRAMES • ONE UNBROKEN BOND</span>
+              <span>{totalPhotos} FRAMES • ONE UNBROKEN BOND</span>
             </div>
 
             <div className="pt-6 border-t border-white/[0.06]">

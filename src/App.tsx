@@ -83,7 +83,10 @@ export function App() {
           {activeView === 'story' ? (
             <main>
               {/* 1. Cinematic Opening Introduction Screen */}
-              <CinematicHero onExploreClick={handleScrollToCinematic} />
+              <CinematicHero
+                onExploreClick={handleScrollToCinematic}
+                totalPhotos={photos.length}
+              />
 
               {/* 2. Cinematic Floating Photo Memory Experience */}
               <CinematicRewind
@@ -104,7 +107,10 @@ export function App() {
               <MemoryWall photos={photos} />
 
               {/* 5. Phase 09: Emotional Final Frame & Soundtrack Section */}
-              <FinalFrame onReplayClick={handleReplayJourney} />
+              <FinalFrame
+                onReplayClick={handleReplayJourney}
+                totalPhotos={photos.length}
+              />
             </main>
           ) : (
             <main>

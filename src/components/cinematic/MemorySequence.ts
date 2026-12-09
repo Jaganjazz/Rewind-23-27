@@ -249,14 +249,17 @@ export function buildAdaptiveMemorySequence(
       ? TABLET_SLOTS
       : DESKTOP_SLOTS
 
-  // Preferred landmark photos if available
+  // Preferred landmark photos if available (supports both updated timeline and original names)
   const preferredHeroFilenames = [
-    'IMG-20240420-WA0035.jpg', // Chapter 1: Genesis / First Gathering
-    'IMG-20261001-WA0024.jpg', // Chapter 2: The Chaos & Food Fest
-    'IMG_20260615_154605.jpg', // Chapter 3: Valparai Hilltop Ridge Expedition
-    'IMG_20260616_130631.jpg', // Chapter 3: Western Ghats Journey
-    'IMG_20261030_193744_892.jpg', // Chapter 4: Industrial Expedition / Brotherhood
-    'SAVE_20260907_210537.jpg', // Chapter 4: Department Milestone Assembly
+    'IMG-20240420-WA0035.jpg', // Annual Day / Genesis
+    'IMG-20261001-WA0024.jpg', // Food Fest / The Chaos
+    '2.jpg', // Valparai Hilltop Ridge Expedition (6560x3696)
+    'IMG_20260615_154605.jpg', // Fallback Valparai Hilltop Ridge
+    '1.jpg', // Valparai / Annual Day Lead Frame
+    '7.jpg', // Valparai Western Ghats Journey
+    'IMG_20260616_130631.jpg', // Fallback Western Ghats Journey
+    'IMG_20261030_193744_892.jpg', // Industrial Expedition / Brotherhood
+    'SAVE_20260907_210537.jpg', // Department Milestone Assembly
   ]
 
   const heroPool: MemoryPhoto[] = []

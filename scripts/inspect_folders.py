@@ -4,12 +4,21 @@ import re
 import struct
 
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-BASE_DIR = os.path.join(PROJECT_ROOT, 'public', 'images', 'photos', 'Rewind timeline ⏪')
+BASE_DIR = os.path.join(PROJECT_ROOT, 'public', 'images', 'photos', 'updated timeline ')
 OUTPUT_FILE = os.path.join(PROJECT_ROOT, 'src', 'data', 'folderManifest.json')
 
-def get_jpeg_size(filepath):
+def natural_sort_key(filename):
+    return [int(part) if part.isdigit() else part.lower() for part in re.split(r'(\d+)', filename)]
+
+def get_image_size(filepath):
+    ext = os.path.splitext(filepath)[1].lower()
     try:
         with open(filepath, 'rb') as f:
+            head = f.read(24)
+            if ext == '.png' and len(head) >= 24 and head[:8] == b'\x89PNG\r\n\x1a\n':
+                w, h = struct.unpack('>II', head[16:24])
+                return w, h
+            f.seek(0)
             data = f.read(2)
             if data != b'\xff\xd8':
                 return None, None
@@ -203,7 +212,7 @@ def scan_all_folders():
 
     for root, dirs, files in os.walk(BASE_DIR):
         rel_folder = os.path.relpath(root, BASE_DIR)
-        imgs = [f for f in sorted(files) if f.lower().endswith(('.jpg', '.jpeg', '.png', '.heic', '.webp'))]
+        imgs = [f for f in sorted(files, key=natural_sort_key) if f.lower().endswith(('.jpg', '.jpeg', '.png', '.heic', '.webp'))]
         if not imgs:
             continue
 
@@ -224,7 +233,7 @@ def scan_all_folders():
         for f in imgs:
             fp = os.path.join(root, f)
             sz = os.path.getsize(fp)
-            w, h = get_jpeg_size(fp)
+            w, h = get_image_size(fp)
             
             # Default fallback dimensions if not jpeg or HEIC
             if not w or not h:
@@ -263,8 +272,13 @@ def scan_all_folders():
         dates = sorted([p['date'] for p in photos if p['date']])
         date_range = f"{dates[0]} to {dates[-1]}" if dates else "2023 — 2027"
 
-        # Select featured photo (prefer landscape with high resolution)
-        featured = sorted(photos, key=lambda p: (p['orientation'] == 'landscape', p['fileSize']), reverse=True)[0]
+        # Select featured photo (prefer explicit 1.jpg if present, else landscape with highest file size)
+        explicit_first = next((p for p in photos if p['filename'].lower() in ('1.jpg', '1.jpeg', '1.png')), None)
+        featured = explicit_first or sorted(
+            photos,
+            key=lambda p: (p['orientation'] == 'landscape', p['fileSize']),
+            reverse=True
+        )[0]
 
         chapters.append({
             "id": chapter_id,

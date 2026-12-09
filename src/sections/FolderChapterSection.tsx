@@ -39,6 +39,8 @@ interface FolderChapterSectionProps {
   chapter: FolderChapter
   isLastChapter?: boolean
   nextChapter?: FolderChapter | null
+  totalChapters?: number
+  totalPhotos?: number
   onPhotoClick?: (photo: MemoryPhoto) => void
 }
 
@@ -46,6 +48,8 @@ export const FolderChapterSection: React.FC<FolderChapterSectionProps> = ({
   chapter,
   isLastChapter = false,
   nextChapter = null,
+  totalChapters = 19,
+  totalPhotos = 191,
   onPhotoClick,
 }) => {
   const sectionRef = useRef<HTMLDivElement>(null)
@@ -382,7 +386,7 @@ export const FolderChapterSection: React.FC<FolderChapterSectionProps> = ({
             <div className="max-w-xl mx-auto space-y-4">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#C5BDAE]/30 bg-[#111317] text-[#C5BDAE] text-xs font-mono uppercase tracking-widest">
                 <Sparkles className="w-3.5 h-3.5 text-[#C5BDAE]" />
-                19 FOLDER CHAPTERS • 153 MOMENTS ARCHIVED
+                {totalChapters} FOLDER CHAPTERS • {totalPhotos} MOMENTS ARCHIVED
               </div>
               <h3 className="font-editorial text-4xl sm:text-6xl text-[#F4F1EA] font-light">
                 Four Years, One Brotherhood.

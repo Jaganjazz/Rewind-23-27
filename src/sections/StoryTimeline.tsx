@@ -205,6 +205,8 @@ export const StoryTimeline: React.FC<StoryTimelineProps> = ({
               chapter={chapter}
               isLastChapter={idx === sortedFolderChapters.length - 1}
               nextChapter={sortedFolderChapters[idx + 1] || null}
+              totalChapters={sortedFolderChapters.length}
+              totalPhotos={totalFolderPhotos}
               onPhotoClick={(p) => setSelectedPhoto(p)}
             />
           ))

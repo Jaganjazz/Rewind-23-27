@@ -4,9 +4,13 @@ import { ArrowDown, Sparkles } from 'lucide-react'
 
 interface CinematicHeroProps {
   onExploreClick?: () => void
+  totalPhotos?: number
 }
 
-export const CinematicHero: React.FC<CinematicHeroProps> = ({ onExploreClick }) => {
+export const CinematicHero: React.FC<CinematicHeroProps> = ({
+  onExploreClick,
+  totalPhotos = 191,
+}) => {
   const containerRef = useRef<HTMLDivElement>(null)
   const bgImageRef = useRef<HTMLImageElement>(null)
   const overlayRef = useRef<HTMLDivElement>(null)
@@ -286,7 +290,7 @@ export const CinematicHero: React.FC<CinematicHeroProps> = ({ onExploreClick }) 
         {/* Right: Frame Counter */}
         <div className="hidden sm:flex items-center gap-2 text-[10px] font-mono text-[#C5BDAE] tracking-widest uppercase">
           <Sparkles className="w-3 h-3 text-[#C5BDAE]" />
-          <span>102 ARCHIVED MOMENTS</span>
+          <span>{totalPhotos} ARCHIVED MOMENTS</span>
         </div>
       </div>
     </section>
