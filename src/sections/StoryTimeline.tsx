@@ -105,13 +105,12 @@ export const StoryTimeline: React.FC<StoryTimelineProps> = ({
   return (
     <div className="relative bg-[#08090B] text-[#F4F1EA]">
       {/* 1. Sticky Folder Chapter Indicator Rail */}
-      <div className="sticky top-0 z-30 w-full bg-[#08090B]/95 backdrop-blur-md border-b border-white/[0.10] py-2 px-3 sm:px-8 lg:px-16 flex items-center justify-between gap-2 text-xs font-mono shadow-md">
+      <div className="sticky top-16 sm:top-20 z-30 w-full bg-[#08090B]/95 backdrop-blur-md border-b border-white/[0.10] py-2.5 px-4 sm:px-8 lg:px-16 flex items-center justify-between text-xs font-mono shadow-md">
         {/* Left: Section Label & Mode Switcher */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-[#111317] border border-white/10 text-[10px] uppercase font-bold text-[#C5BDAE]">
+        <div className="flex items-center gap-3 shrink-0 mr-4">
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#111317] border border-white/10 text-[10px] uppercase font-bold text-[#C5BDAE]">
             <FolderGit2 className="w-3 h-3 text-[#C5BDAE]" />
-            <span className="sm:hidden">{sortedFolderChapters.length}</span>
-            <span className="hidden sm:inline">CHAPTERS ({sortedFolderChapters.length})</span>
+            <span>CHAPTERS ({sortedFolderChapters.length})</span>
           </div>
 
           {/* Mode Switcher */}
@@ -144,7 +143,7 @@ export const StoryTimeline: React.FC<StoryTimelineProps> = ({
         {/* Right: Horizontally Scrollable Chapters Navigation Bar */}
         <div
           ref={navRailRef}
-          className="flex items-center gap-1.5 overflow-x-auto w-full justify-start md:justify-end scrollbar-none py-0.5 snap-x"
+          className="flex items-center gap-1.5 overflow-x-auto w-full justify-start md:justify-end scrollbar-none py-0.5"
         >
           {timelineMode === 'folders'
             ? sortedFolderChapters.map((ch) => {
@@ -155,9 +154,9 @@ export const StoryTimeline: React.FC<StoryTimelineProps> = ({
                     type="button"
                     data-target={ch.id}
                     onClick={() => handleScrollToChapter(ch.id)}
-                    className={`snap-start px-2.5 sm:px-3 py-1.5 rounded text-[10px] sm:text-[11px] uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 border ${
+                    className={`px-2.5 py-1 rounded text-[10px] sm:text-[11px] uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 border ${
                       isActive
-                        ? 'bg-[#C5BDAE] text-[#08090B] font-bold border-[#C5BDAE] shadow-sm shadow-[#C5BDAE]/20 sm:scale-105'
+                        ? 'bg-[#C5BDAE] text-[#08090B] font-bold border-[#C5BDAE] shadow-sm shadow-[#C5BDAE]/20 scale-105'
                         : 'text-[#93969B] hover:text-[#F4F1EA] hover:bg-white/[0.06] border-transparent'
                     }`}
                     title={`Jump to ${ch.title} (${ch.photoCount} photos)`}

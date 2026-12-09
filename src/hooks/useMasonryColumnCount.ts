@@ -1,21 +1,24 @@
 import { useEffect, useState } from 'react'
 
 /**
- * Returns responsive masonry column count: 2 crisp columns on mobile/tablet, 3 or 4 on desktop.
+ * Returns responsive masonry column count matching desktop/tablet/mobile breakpoints.
  */
 export function useMasonryColumnCount(desktopCols: 3 | 4 = 3): number {
   const [cols, setCols] = useState<number>(() => {
     if (typeof window === 'undefined') return desktopCols
     if (window.innerWidth >= 1024) return desktopCols
-    return 2
+    if (window.innerWidth >= 640) return 2
+    return 1
   })
 
   useEffect(() => {
     const update = () => {
       if (window.innerWidth >= 1024) {
         setCols(desktopCols)
-      } else {
+      } else if (window.innerWidth >= 640) {
         setCols(2)
+      } else {
+        setCols(1)
       }
     }
 

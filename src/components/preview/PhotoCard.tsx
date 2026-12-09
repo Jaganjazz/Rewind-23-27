@@ -55,7 +55,7 @@ export const PhotoCard: React.FC<PhotoCardProps> = ({
         }
       }}
       style={{ aspectRatio: aspectRatioStyle }}
-      className={`group relative w-full rounded-xl sm:rounded-[14px] overflow-hidden bg-[#111317] active:scale-[0.985] transition-all duration-300 ease-out cursor-pointer select-none outline-none focus-visible:ring-2 focus-visible:ring-[#C5BDAE] shadow-[0_14px_34px_rgba(0,0,0,0.75)] ${
+      className={`group relative w-full rounded-[14px] overflow-hidden bg-[#111317] transition-all duration-300 ease-out cursor-pointer select-none outline-none focus-visible:ring-2 focus-visible:ring-[#C5BDAE] shadow-[0_14px_34px_rgba(0,0,0,0.75)] ${
         isSelected
           ? 'ring-2 ring-[#C5BDAE]'
           : 'ring-1 ring-white/[0.08] hover:ring-white/30'
@@ -88,8 +88,8 @@ export const PhotoCard: React.FC<PhotoCardProps> = ({
       )}
 
       {/* Top-Left Frosted Glass Badge (Dribbble Masonry Style) */}
-      <div className="absolute top-2 left-2 sm:top-3 sm:left-3 z-20 flex items-center gap-2 pointer-events-none">
-        <span className="inline-flex items-center px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-white/20 backdrop-blur-md border border-white/25 text-[9px] sm:text-[10px] font-medium tracking-[0.08em] uppercase text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.45)] shadow-sm">
+      <div className="absolute top-3 left-3 z-20 flex items-center gap-2 pointer-events-none">
+        <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-white/20 backdrop-blur-md border border-white/25 text-[10px] font-medium tracking-[0.08em] uppercase text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.45)] shadow-sm">
           IMAGE - {index + 1}
         </span>
       </div>

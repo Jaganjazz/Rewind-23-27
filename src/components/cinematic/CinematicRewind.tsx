@@ -77,7 +77,7 @@ const MarqueeRow: React.FC<MarqueeRowProps> = ({
   if (items.length === 0) return null
 
   const renderHalf = (halfKey: string) => (
-    <div className="flex shrink-0 items-center gap-2.5 sm:gap-5 pr-2.5 sm:pr-5">
+    <div className="flex shrink-0 items-center gap-3.5 sm:gap-5 pr-3.5 sm:pr-5">
       {items.map((photo, idx) => {
         const ratio =
           photo.aspectRatio ||
@@ -244,14 +244,14 @@ export const CinematicRewind: React.FC<CinematicRewindProps> = ({
     <section
       ref={sectionRef}
       id="cinematic-rewind"
-      className="cinematic-rewind-root relative w-full h-[100svh] min-h-[560px] flex flex-col justify-center"
+      className="cinematic-rewind-root relative w-full h-screen min-h-[680px] flex flex-col justify-center"
       aria-label="The Rewind Infinite Memory Marquee"
     >
       {/* 1. Deep Vignette, Ambient Glow, and Edge Fade Masks */}
       <div className="cinematic-vignette" />
       <div className="cinematic-ambient-glow" />
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-28 bg-gradient-to-r from-black via-black/65 to-transparent z-30" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-28 bg-gradient-to-l from-black via-black/65 to-transparent z-30" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-28 bg-gradient-to-r from-black via-black/65 to-transparent z-30" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-28 bg-gradient-to-l from-black via-black/65 to-transparent z-30" />
 
       {/* Optical Film Burn Overlay */}
       <FilmBurnEffect ref={filmBurnRef} />
@@ -276,7 +276,7 @@ export const CinematicRewind: React.FC<CinematicRewindProps> = ({
           direction="right"
           durationSeconds={Math.round(36 / speedMultiplier)}
           isPaused={effectivePaused}
-          rowHeightClass="h-[96px] sm:h-[145px] lg:h-[175px]"
+          rowHeightClass="h-[115px] sm:h-[145px] lg:h-[175px]"
           dimmed
           onPhotoClick={(p) => setLightboxPhoto(p)}
         />
@@ -286,7 +286,7 @@ export const CinematicRewind: React.FC<CinematicRewindProps> = ({
           direction="left"
           durationSeconds={Math.round(28 / speedMultiplier)}
           isPaused={effectivePaused}
-          rowHeightClass="h-[168px] sm:h-[230px] lg:h-[275px]"
+          rowHeightClass="h-[185px] sm:h-[230px] lg:h-[275px]"
           onPhotoClick={(p) => setLightboxPhoto(p)}
         />
 
@@ -295,7 +295,7 @@ export const CinematicRewind: React.FC<CinematicRewindProps> = ({
           direction="right"
           durationSeconds={Math.round(40 / speedMultiplier)}
           isPaused={effectivePaused}
-          rowHeightClass="h-[96px] sm:h-[145px] lg:h-[175px]"
+          rowHeightClass="h-[115px] sm:h-[145px] lg:h-[175px]"
           dimmed
           onPhotoClick={(p) => setLightboxPhoto(p)}
         />
@@ -303,30 +303,30 @@ export const CinematicRewind: React.FC<CinematicRewindProps> = ({
 
       {/* 4. Bottom Emotional Quote */}
       <div className="cinematic-quote-container">
-        <p className="cinematic-quote-text text-sm sm:text-lg md:text-xl">
+        <p className="cinematic-quote-text text-base sm:text-lg md:text-xl">
           "You only know the value of a moment when it becomes a memory."
         </p>
       </div>
 
       {/* 5. Bottom HUD Controls */}
       <footer className="cinematic-hud-bottom">
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={() => setIsPlaying((prev) => !prev)}
-            className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:py-1.5 rounded-full border border-white/15 bg-[#08090B]/80 backdrop-blur-md text-[#F4F1EA] hover:border-[#C5BDAE]/60 transition-all text-xs font-mono tracking-widest uppercase cursor-pointer"
+            className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/15 bg-[#08090B]/80 backdrop-blur-md text-[#F4F1EA] hover:border-[#C5BDAE]/60 transition-all text-xs font-mono tracking-widest uppercase cursor-pointer"
             title={isPlaying ? 'Pause marquee' : 'Resume marquee'}
             aria-label={isPlaying ? 'Pause marquee' : 'Resume marquee'}
           >
             {isPlaying ? (
               <>
                 <Pause className="w-3.5 h-3.5 text-[#C5BDAE]" />
-                <span className="text-[10px]">PAUSE</span>
+                <span className="hidden sm:inline text-[10px]">PAUSE</span>
               </>
             ) : (
               <>
                 <Play className="w-3.5 h-3.5 text-[#C5BDAE]" />
-                <span className="text-[10px]">PLAY</span>
+                <span className="hidden sm:inline text-[10px]">PLAY</span>
               </>
             )}
           </button>
@@ -334,7 +334,7 @@ export const CinematicRewind: React.FC<CinematicRewindProps> = ({
           <button
             type="button"
             onClick={cycleSpeed}
-            className="flex items-center gap-1.5 px-2.5 py-2 sm:py-1.5 rounded-full border border-white/10 bg-[#08090B]/70 text-[#C5BDAE] hover:border-white/25 transition-colors text-[10px] font-mono tracking-widest cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-white/10 bg-[#08090B]/70 text-[#C5BDAE] hover:border-white/25 transition-colors text-[10px] font-mono tracking-widest cursor-pointer"
             title="Cycle marquee speed"
             aria-label="Cycle marquee speed"
           >
@@ -346,10 +346,9 @@ export const CinematicRewind: React.FC<CinematicRewindProps> = ({
         <button
           type="button"
           onClick={handleScrollToTimeline}
-          className="flex items-center gap-1.5 px-3 py-2 sm:py-1.5 rounded border border-[#C5BDAE]/30 bg-[#111317]/85 text-[#C5BDAE] hover:text-[#F4F1EA] hover:border-[#C5BDAE] transition-all text-[10px] font-mono tracking-widest uppercase cursor-pointer"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#C5BDAE]/30 bg-[#111317]/85 text-[#C5BDAE] hover:text-[#F4F1EA] hover:border-[#C5BDAE] transition-all text-[10px] font-mono tracking-widest uppercase cursor-pointer"
           title="Continue to story timeline chapters"
         >
-          <span className="sm:hidden">CHAPTERS</span>
           <span className="hidden sm:inline">EXPLORE CHAPTERS</span>
           <ArrowDown className="w-3 h-3" />
         </button>

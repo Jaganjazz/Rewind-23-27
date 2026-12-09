@@ -31,18 +31,11 @@
 
   body {
     min-height: 100vh;
-    min-height: 100svh;
     overflow-x: hidden;
     background-color: var(--color-bg-primary);
     color: var(--color-text-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  button,
-  [role="button"] {
-    touch-action: manipulation;
   }
 
   /* Lenis recommended base styles */
@@ -171,15 +164,6 @@
 
   .animate-cinematic-reveal {
     animation: cinematicReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
-  .scrollbar-none {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  .scrollbar-none::-webkit-scrollbar {
-    display: none;
   }
 }
 

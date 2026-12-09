@@ -23,14 +23,14 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
         className
       )}
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-10 lg:px-16 h-14 sm:h-20 flex items-center justify-between gap-2">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 h-16 sm:h-20 flex items-center justify-between">
         {/* Left: Monogram / Title */}
-        <div className="flex items-center gap-3 min-w-0">
+        <div className="flex items-center gap-4">
           <div className="flex flex-col">
-            <span className="font-editorial text-base sm:text-xl tracking-[0.16em] sm:tracking-[0.18em] text-[#F4F1EA] uppercase font-light">
+            <span className="font-editorial text-lg sm:text-xl tracking-[0.18em] text-[#F4F1EA] uppercase font-light">
               THE REWIND
             </span>
-            <span className="text-[8px] sm:text-[9px] font-sans tracking-[0.24em] sm:tracking-[0.3em] uppercase text-[#93969B] -mt-0.5">
+            <span className="text-[9px] font-sans tracking-[0.3em] uppercase text-[#93969B] -mt-0.5">
               4 Years, One Story
             </span>
           </div>
@@ -48,14 +48,14 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
         </div>
 
         {/* Right: Minimal View Navigation */}
-        <div className="flex items-center gap-2.5 sm:gap-4 text-xs font-sans tracking-[0.18em] sm:tracking-[0.22em] uppercase shrink-0">
+        <div className="flex items-center gap-3 sm:gap-4 text-xs font-sans tracking-[0.22em] uppercase">
           {onViewChange && (
             <div className="flex items-center p-0.5 rounded border border-white/[0.12] bg-[#111317]">
               <button
                 type="button"
                 onClick={() => onViewChange('story')}
                 className={cn(
-                  'px-2.5 sm:px-3 py-1.5 sm:py-1 text-[10px] rounded transition-colors cursor-pointer',
+                  'px-3 py-1 text-[10px] rounded transition-colors cursor-pointer',
                   activeView === 'story'
                     ? 'bg-[#C5BDAE]/20 text-[#F4F1EA] font-medium'
                     : 'text-[#93969B] hover:text-[#F4F1EA]'
@@ -67,7 +67,7 @@ export const MinimalNavbar: React.FC<MinimalNavbarProps> = ({
                 type="button"
                 onClick={() => onViewChange('archive')}
                 className={cn(
-                  'px-2.5 sm:px-3 py-1.5 sm:py-1 text-[10px] rounded transition-colors cursor-pointer',
+                  'px-3 py-1 text-[10px] rounded transition-colors cursor-pointer',
                   activeView === 'archive'
                     ? 'bg-[#C5BDAE]/20 text-[#F4F1EA] font-medium'
                     : 'text-[#93969B] hover:text-[#F4F1EA]'

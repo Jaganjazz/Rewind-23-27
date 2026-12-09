@@ -60,9 +60,9 @@ export const CreatorCredit: React.FC<{ className?: string }> = ({ className = ''
     >
       {/* Left: Bold Credits Typography */}
       <div className="min-w-0 text-left sm:text-right">
-        <p className="font-editorial text-[13px] sm:text-xl tracking-[0.04em] sm:tracking-[0.12em] text-[#F4F1EA] font-bold leading-snug">
+        <p className="font-editorial text-sm sm:text-xl tracking-[0.06em] sm:tracking-[0.12em] text-[#F4F1EA] font-bold leading-snug">
           Created and crafted by{' '}
-          <span className="inline-block text-[#C5BDAE] font-bold tracking-[0.12em] sm:tracking-[0.18em]">
+          <span className="inline-block text-[#C5BDAE] font-bold tracking-[0.14em] sm:tracking-[0.18em]">
             JAGAN S
           </span>
         </p>
