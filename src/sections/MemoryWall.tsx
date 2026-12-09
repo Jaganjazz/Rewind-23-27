@@ -86,17 +86,17 @@ export const MemoryWall: React.FC<MemoryWallProps> = ({ photos }) => {
   }
 
   return (
-    <section id="memory-wall" className="py-20 sm:py-28 bg-[#000000] text-[#F4F1EA] border-b border-white/[0.10]">
+    <section id="memory-wall" className="py-14 sm:py-24 bg-[#000000] text-[#F4F1EA] border-b border-white/[0.10]">
       <EditorialContainer>
         {/* Clean Section Header */}
-        <div className="mb-8">
-          <h2 className="font-editorial text-4xl sm:text-6xl font-light text-[#F4F1EA] leading-[0.95] tracking-[-0.03em]">
+        <div className="mb-5 sm:mb-8">
+          <h2 className="font-editorial text-3xl sm:text-6xl font-light text-[#F4F1EA] leading-[0.95] tracking-[-0.03em]">
             Memory Gallery
           </h2>
         </div>
 
         {/* Clean Filter Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-none border-b border-white/[0.08]">
+        <div className="flex items-center gap-2 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 pb-3.5 sm:pb-4 mb-6 sm:mb-8 scrollbar-none border-b border-white/[0.08]">
           <button
             type="button"
             onClick={() => setActiveFilter('all')}
@@ -159,7 +159,7 @@ export const MemoryWall: React.FC<MemoryWallProps> = ({ photos }) => {
         ) : (
           <div
             ref={wallContainerRef}
-            className={`grid gap-4 lg:gap-5 items-start ${
+            className={`grid gap-2.5 sm:gap-4 lg:gap-5 items-start ${
               columnCount === 3
                 ? 'grid-cols-3'
                 : columnCount === 2
@@ -168,7 +168,7 @@ export const MemoryWall: React.FC<MemoryWallProps> = ({ photos }) => {
             }`}
           >
             {columns.map((colItems, colIdx) => (
-              <div key={colIdx} className="flex flex-col gap-4 lg:gap-5 min-w-0">
+              <div key={colIdx} className="flex flex-col gap-2.5 sm:gap-4 lg:gap-5 min-w-0">
                 {colItems.map(({ item: photo, index }) => (
                   <div key={photo.id} className="masonry-wall-item">
                     <MemoryWallItem

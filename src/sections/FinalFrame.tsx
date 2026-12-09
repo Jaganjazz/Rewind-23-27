@@ -103,19 +103,19 @@ export const FinalFrame: React.FC<FinalFrameProps> = ({
     <section
       ref={sectionRef}
       id="final-frame"
-      className="relative pt-24 pb-32 sm:py-36 lg:py-44 bg-[#08090B] text-[#F4F1EA] overflow-x-clip select-none"
+      className="relative pt-16 pb-24 sm:py-36 lg:py-44 bg-[#08090B] text-[#F4F1EA] overflow-x-clip select-none"
     >
       <EditorialContainer>
         {/* 1. Main Headline & Emotional Message */}
-        <div ref={textContainerRef} className="max-w-4xl mx-auto text-center space-y-6 sm:space-y-8 mb-16 sm:mb-20">
-          <h2 className="final-reveal font-editorial text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-light text-[#F4F1EA] leading-[0.88] tracking-[-0.035em]">
+        <div ref={textContainerRef} className="max-w-4xl mx-auto text-center space-y-5 sm:space-y-8 mb-10 sm:mb-20">
+          <h2 className="final-reveal font-editorial text-4xl sm:text-7xl md:text-8xl lg:text-9xl font-light text-[#F4F1EA] leading-[0.9] sm:leading-[0.88] tracking-[-0.035em]">
             FOUR YEARS DOWN.
             <br />
             <span className="text-[#C5BDAE]">A LIFETIME TO GO.</span>
           </h2>
 
-          <div className="final-reveal max-w-2xl mx-auto pt-2">
-            <p className="font-editorial italic text-xl sm:text-2xl md:text-3xl text-[#F4F1EA]/90 font-light leading-relaxed">
+          <div className="final-reveal max-w-2xl mx-auto pt-1 sm:pt-2">
+            <p className="font-editorial italic text-lg sm:text-2xl md:text-3xl text-[#F4F1EA]/90 font-light leading-relaxed">
               "We came here as individuals. We leave with stories, memories, and people who will always be a part of our journey."
             </p>
           </div>
@@ -126,7 +126,7 @@ export const FinalFrame: React.FC<FinalFrameProps> = ({
         {/* 2. Cinematic Closing Group Photograph Spread */}
         <div
           ref={imageFrameRef}
-          className="relative max-w-6xl mx-auto overflow-hidden bg-[#111317] border border-white/[0.12] shadow-2xl mb-16 sm:mb-20"
+          className="relative max-w-6xl mx-auto rounded-xl sm:rounded-none overflow-hidden bg-[#111317] border border-white/[0.12] shadow-2xl mb-10 sm:mb-20"
         >
           <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden bg-[#08090B]">
             <img
@@ -143,7 +143,7 @@ export const FinalFrame: React.FC<FinalFrameProps> = ({
         </div>
 
         {/* 3. Audio Player Widget (Nanban Theme) */}
-        <div className="max-w-xl mx-auto mb-16 sm:mb-20">
+        <div className="max-w-xl mx-auto mb-12 sm:mb-20">
           <AudioPlayerWidget />
         </div>
 

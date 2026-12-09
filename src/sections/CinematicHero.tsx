@@ -151,7 +151,7 @@ export const CinematicHero: React.FC<CinematicHeroProps> = ({
   return (
     <section
       ref={containerRef}
-      className="relative w-full h-screen min-h-[720px] max-h-[1100px] overflow-hidden bg-[#08090B] flex flex-col justify-between select-none"
+      className="relative w-full h-[calc(100svh-3.5rem)] min-h-[540px] sm:h-[calc(100svh-5rem)] sm:min-h-[640px] max-h-[1040px] overflow-hidden bg-[#08090B] flex flex-col justify-between select-none"
     >
       {/* 1. Cinematic Background Photograph with Ken Burns scale */}
       <div className="absolute inset-0 w-full h-full overflow-hidden bg-[#08090B]">
@@ -184,36 +184,36 @@ export const CinematicHero: React.FC<CinematicHeroProps> = ({
       </div>
 
       {/* 2. Top Spacer */}
-      <div className="relative z-20 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 pt-8" />
+      <div className="relative z-20 w-full max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16 pt-4 sm:pt-8" />
 
       {/* 3. Center Cinematic Typography Spread */}
-      <div className="relative z-20 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 my-auto text-left">
-        <div className="max-w-4xl space-y-6 sm:space-y-8">
+      <div className="relative z-20 w-full max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16 my-auto text-left">
+        <div className="max-w-4xl space-y-4 sm:space-y-8">
           {/* Main Title: Massive Editorial Serif */}
           <h1
             ref={titleRef}
-            className="font-editorial text-6xl sm:text-8xl md:text-9xl lg:text-[10rem] font-light text-[#F4F1EA] leading-[0.85] tracking-[-0.04em] drop-shadow-2xl"
+            className="font-editorial text-[3.25rem] sm:text-8xl md:text-9xl lg:text-[10rem] font-light text-[#F4F1EA] leading-[0.88] sm:leading-[0.85] tracking-[-0.04em] drop-shadow-2xl"
           >
             THE REWIND
           </h1>
 
           {/* Subtitle Stack */}
           <div ref={subtitleRef} className="space-y-1">
-            <div className="flex items-baseline gap-4 sm:gap-6 flex-wrap">
-              <span className="font-editorial text-2xl sm:text-4xl lg:text-5xl tracking-[0.08em] text-[#F4F1EA]/95 uppercase font-normal">
+            <div className="flex items-baseline gap-2.5 sm:gap-6 flex-wrap">
+              <span className="font-editorial text-xl sm:text-4xl lg:text-5xl tracking-[0.08em] text-[#F4F1EA]/95 uppercase font-normal">
                 FOUR YEARS.
               </span>
-              <span className="font-editorial text-2xl sm:text-4xl lg:text-5xl tracking-[0.08em] text-[#C5BDAE] uppercase font-light">
+              <span className="font-editorial text-xl sm:text-4xl lg:text-5xl tracking-[0.08em] text-[#C5BDAE] uppercase font-light">
                 ONE STORY.
               </span>
             </div>
-            <div className="w-24 sm:w-32 h-[1px] bg-gradient-to-r from-[#C5BDAE]/80 to-transparent mt-2" />
+            <div className="w-20 sm:w-32 h-[1px] bg-gradient-to-r from-[#C5BDAE]/80 to-transparent mt-2" />
           </div>
 
           {/* Documentary Narrative Quote */}
-          <div ref={quoteRef} className="pt-2 max-w-xl">
-            <blockquote className="border-l border-[#C5BDAE]/40 pl-4 py-0.5">
-              <p className="font-editorial italic text-lg sm:text-2xl text-[#F4F1EA]/90 font-light leading-snug">
+          <div ref={quoteRef} className="pt-1 sm:pt-2 max-w-xl">
+            <blockquote className="border-l border-[#C5BDAE]/40 pl-3.5 sm:pl-4 py-0.5">
+              <p className="font-editorial italic text-base sm:text-2xl text-[#F4F1EA]/90 font-light leading-snug">
                 "Some people become a part of every memory."
               </p>
             </blockquote>
@@ -224,7 +224,7 @@ export const CinematicHero: React.FC<CinematicHeroProps> = ({
       {/* 4. Bottom Animated Scroll Indicator */}
       <div
         ref={bottomBarRef}
-        className="relative z-20 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 pb-8 sm:pb-12 flex flex-col sm:flex-row items-center sm:items-end justify-between gap-6"
+        className="relative z-20 w-full max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16 pb-6 sm:pb-12 flex flex-col sm:flex-row items-center sm:items-end justify-center sm:justify-between gap-4 sm:gap-6"
       >
         <div className="hidden sm:block w-36" aria-hidden="true" />
 

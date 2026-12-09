@@ -388,9 +388,9 @@ export const PhotoPreviewGallery: React.FC<PhotoPreviewGalleryProps> = ({
               </button>
             </div>
           ) : (
-            /* Balanced 3-Column / 4-Column Dribbble Masonry Gallery */
+            /* Balanced 2-Column Mobile / 3- or 4-Column Desktop Dribbble Masonry Gallery */
             <div
-              className={`grid gap-4 lg:gap-5 items-start ${
+              className={`grid gap-2.5 sm:gap-4 lg:gap-5 items-start ${
                 columnCount === 4
                   ? 'grid-cols-4'
                   : columnCount === 3
@@ -401,7 +401,7 @@ export const PhotoPreviewGallery: React.FC<PhotoPreviewGalleryProps> = ({
               }`}
             >
               {masonryColumns.map((colItems, colIdx) => (
-                <div key={colIdx} className="flex flex-col gap-4 lg:gap-5 min-w-0">
+                <div key={colIdx} className="flex flex-col gap-2.5 sm:gap-4 lg:gap-5 min-w-0">
                   {colItems.map(({ item: photo, index: idx }) => (
                     <PhotoCard
                       key={photo.id}

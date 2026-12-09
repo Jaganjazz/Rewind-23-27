@@ -181,11 +181,11 @@ export const FolderChapterSection: React.FC<FolderChapterSectionProps> = ({
       data-chapter-title={chapter.title}
     >
       {/* 1. Chapter Intro Header */}
-      <header ref={headerRef} className="pt-16 sm:pt-20 pb-8 sm:pb-10 border-b border-white/[0.08]">
+      <header ref={headerRef} className="pt-12 sm:pt-20 pb-6 sm:pb-10 border-b border-white/[0.08]">
         <EditorialContainer>
-          <div className="space-y-4 max-w-5xl">
+          <div className="space-y-3 sm:space-y-4 max-w-5xl">
             <div className="reveal-fade flex items-center gap-3">
-              <span className="font-mono text-xs tracking-[0.22em] text-[#C5BDAE] uppercase font-bold px-3 py-1 rounded-md border border-[#C5BDAE]/35 bg-[#111317]">
+              <span className="font-mono text-[11px] sm:text-xs tracking-[0.22em] text-[#C5BDAE] uppercase font-bold px-2.5 sm:px-3 py-1 rounded-md border border-[#C5BDAE]/35 bg-[#111317]">
                 CHAPTER {chapter.number}
               </span>
               <span className="text-xs font-mono text-[#93969B]">
@@ -195,7 +195,7 @@ export const FolderChapterSection: React.FC<FolderChapterSectionProps> = ({
 
             {/* Oversized Masked Chapter Title */}
             <div className="overflow-hidden">
-              <h2 className="mask-inner font-editorial text-4xl sm:text-6xl md:text-7xl font-light text-[#F4F1EA] leading-[0.95] tracking-[-0.03em]">
+              <h2 className="mask-inner font-editorial text-3xl sm:text-6xl md:text-7xl font-light text-[#F4F1EA] leading-[0.98] sm:leading-[0.95] tracking-[-0.03em]">
                 {chapter.title}
               </h2>
             </div>
@@ -203,11 +203,11 @@ export const FolderChapterSection: React.FC<FolderChapterSectionProps> = ({
         </EditorialContainer>
       </header>
 
-      {/* 2. Featured Landmark Photograph + 3-Column Dribbble Masonry Grid */}
-      <section className="py-12 sm:py-20 bg-[#000000]">
+      {/* 2. Featured Landmark Photograph + Responsive Dribbble Masonry Grid */}
+      <section className="py-6 sm:py-16 lg:py-20 bg-[#000000]">
         <EditorialContainer>
           {featuredFolderPhoto && (
-            <div ref={featuredFrameRef} className="mb-5 lg:mb-6">
+            <div ref={featuredFrameRef} className="mb-3 sm:mb-5 lg:mb-6">
               <div
                 onClick={() => onPhotoClick && onPhotoClick(toMemoryPhoto(featuredFolderPhoto, chapter, 1))}
                 role="button"
@@ -227,7 +227,7 @@ export const FolderChapterSection: React.FC<FolderChapterSectionProps> = ({
                         : 16 / 9)
                   ),
                 }}
-                className="group relative w-full max-h-[78vh] rounded-[14px] overflow-hidden bg-[#111317] ring-1 ring-white/[0.10] hover:ring-white/30 shadow-[0_20px_50px_rgba(0,0,0,0.8)] transition-all duration-300 cursor-pointer select-none"
+                className="group relative w-full max-h-[58vh] sm:max-h-[78vh] rounded-xl sm:rounded-[14px] overflow-hidden bg-[#111317] ring-1 ring-white/[0.10] hover:ring-white/30 active:scale-[0.99] shadow-[0_20px_50px_rgba(0,0,0,0.8)] transition-all duration-300 cursor-pointer select-none"
               >
                 <img
                   src={encodeURI(featuredFolderPhoto.src)}
@@ -237,8 +237,8 @@ export const FolderChapterSection: React.FC<FolderChapterSectionProps> = ({
                 />
 
                 {/* Top-Left Frosted Glass Badge */}
-                <div className="absolute top-3.5 left-3.5 z-10 pointer-events-none">
-                  <span className="inline-flex items-center px-3 py-1 rounded-md bg-white/20 backdrop-blur-md border border-white/25 text-[10px] font-medium tracking-[0.08em] uppercase text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.45)] shadow-sm">
+                <div className="absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 z-10 pointer-events-none">
+                  <span className="inline-flex items-center px-2 py-0.5 sm:px-3 sm:py-1 rounded-md bg-white/20 backdrop-blur-md border border-white/25 text-[9px] sm:text-[10px] font-medium tracking-[0.08em] uppercase text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.45)] shadow-sm">
                     IMAGE - 1
                   </span>
                 </div>
@@ -253,11 +253,11 @@ export const FolderChapterSection: React.FC<FolderChapterSectionProps> = ({
             </div>
           )}
 
-          {/* Remaining Chapter Photographs in Dribbble 3-Column Masonry */}
+          {/* Remaining Chapter Photographs in Dribbble Responsive Masonry */}
           {remainingMemoryPhotos.length > 0 && (
             <div
               ref={masonryRef}
-              className={`grid gap-4 lg:gap-5 items-start ${
+              className={`grid gap-2.5 sm:gap-4 lg:gap-5 items-start ${
                 effectiveCols === 3
                   ? 'grid-cols-3'
                   : effectiveCols === 2
@@ -266,7 +266,7 @@ export const FolderChapterSection: React.FC<FolderChapterSectionProps> = ({
               }`}
             >
               {masonryColumns.map((colItems, colIdx) => (
-                <div key={colIdx} className="flex flex-col gap-4 lg:gap-5 min-w-0">
+                <div key={colIdx} className="flex flex-col gap-2.5 sm:gap-4 lg:gap-5 min-w-0">
                   {colItems.map(({ item: memPhoto, index }) => (
                     <div key={memPhoto.id} className="chapter-masonry-card">
                       <MemoryWallItem

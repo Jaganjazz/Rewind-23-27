@@ -13,7 +13,7 @@ export const EditorialContainer: React.FC<EditorialContainerProps> = ({
 }) => {
   return (
     <div
-      className={cn('max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16', className)}
+      className={cn('max-w-[1440px] mx-auto px-4 sm:px-10 lg:px-16', className)}
       {...props}
     >
       {children}
